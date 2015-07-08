@@ -10,7 +10,9 @@ There are some directories that will give access to configuration and log
 Start the image with the following command
 
 ```sh
-docker run -v /usr/local/etc/demo-swellrt:/usr/local/swellrt/config -v /var/local/log/demo-swellrt:/usr/local/swellrt/log --name demo-swellrt -h demo-swellrt.p2pvalue.eu -p 127.0.0.1:9898:9898 -d p2pvalue/swellrt
+docker run -v /usr/local/etc/demo-swellrt:/usr/local/swellrt/config \
+-v /var/local/log/demo-swellrt:/usr/local/swellrt/log \
+--name demo-swellrt -h demo-swellrt.p2pvalue.eu -p 127.0.0.1:9898:9898 -d p2pvalue/swellrt
 ```
 
 ## Restart image
