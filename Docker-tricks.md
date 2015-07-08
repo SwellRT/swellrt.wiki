@@ -39,3 +39,7 @@ Change also the `mongodb_host` property to `demo-swellrt-mongo`
 ```
 mongodb_host = demo-swellrt-mongo
 ```
+
+## Run image
+
+Finally, exec the run command with the `--link demo-swellrt-mongo:mongo` option
