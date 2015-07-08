@@ -1,17 +1,31 @@
-# Create a data image
+## Create data directories
+
+There are some directories that will give access to configuration and log
+
+* `/usr/local/etc/demo-swellrt` - configuration files
+* `/var/local/log/demo-swellrt` - log files
+
+## Run image
+
+Start the image with the following command
 
 ```sh
-docker create --name demo-swellrt-data p2pvalue/swellrt
+docker run -v /usr/local/etc/demo-swellrt:/usr/local/swellrt/config -v /var/local/log/demo-swellrt:/usr/local/swellrt/log --name demo-swellrt -h demo-swellrt.p2pvalue.eu -p 127.0.0.1:9898:9898 -d p2pvalue/swellrt
 ```
 
-# Access to data volumes
+## Restart image
 
 ```sh
-docker run --volumes-from demo-swellrt-data -i -t ubuntu /bin/bash
+docker pull p2pvalue/swellrt
+docker stop demo-swellrt
+docker rm demo-swellrt
+# -> run the Run image command
 ```
 
-# Run image
+# Using MongoDB
+
+## Create a data image
 
 ```sh
-docker run --volumes-from demo-swellrt-data --name demo-swellrt -h demo-swellrt.p2pvalue.eu -p 127.0.0.1:9898:9898 -d p2pvalue/swellrt
+docker create --name demo-swellrt-mongo -v /var/local/lib/swellrt-demo/db:/data/db -d mongo
 ```
