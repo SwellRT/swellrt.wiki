@@ -31,3 +31,11 @@ docker rm demo-swellrt
 ```sh
 docker create --name demo-swellrt-mongo -v /var/local/lib/swellrt-demo/db:/data/db -d mongo
 ```
+
+Then you must edit ` /usr/local/etc/demo-swellrt/server.config ` and configure SwellRT to use the mongodb backend whenever you want.
+
+Change also the `mongodb_host` property to `demo-swellrt-mongo`
+
+```
+mongodb_host = demo-swellrt-mongo
+```
