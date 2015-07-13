@@ -32,10 +32,10 @@ MongoDB files can be stored in the host machine. We will put them at `/var/local
 
 * `/var/local/lib/swellrt-demo/db` - MongoDB data files
 
-## Create a data image
+## Create and run mongodb image
 
 ```sh
-docker create --name demo-swellrt-mongo -v /var/local/lib/swellrt-demo/db:/data/db -d mongo
+docker run --name demo-swellrt-mongo -v /var/local/lib/swellrt-demo/db:/data/db -d mongo
 ```
 
 Then you must edit ` /usr/local/etc/demo-swellrt/server.config ` and configure SwellRT to use the mongodb backend whenever you want.
