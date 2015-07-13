@@ -30,7 +30,7 @@ docker rm demo-swellrt
 
 MongoDB files can be stored in the host machine. We will put them at `/var/local/lib/swellrt-demo/db`
 
-* /var/local/lib/swellrt-demo/db - MongoDB data files
+* `/var/local/lib/swellrt-demo/db` - MongoDB data files
 
 ## Create a data image
 
