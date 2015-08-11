@@ -49,3 +49,23 @@ mongodb_host = demo-swellrt-mongo
 ## Run image
 
 Finally, exec the run command with the `--link demo-swellrt-mongo:mongo` option
+
+## Access mongo using console
+
+See what instances are running
+
+```
+docker ps
+```
+
+Get the IP address of the instance
+
+```
+docker inspect <name>
+```
+
+Run mongo command with the IP
+
+```
+mongo --host <ip>
+```
