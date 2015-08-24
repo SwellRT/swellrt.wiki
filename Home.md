@@ -1,1 +1,22 @@
-* [[Docker tricks]]
+
+!()[http://p2pvalue.github.io/swellrt/images/logo-03-150.png]
+
+## What is SwellRT?
+
+**SwellRT** is an Open Source Framework to develop collaborative Real-Time applications with Rich-Text editing. **SwellRT** provides both a *federated server infrastructure* as well as a *HTML/JavaScript client and rich-text editor*. An Android client is also provided with a text-editor still on basic stage of development.
+
+**SwellRT** is a fork of the [Apache Wave project](https://github.com/apache/incubator-wave) (formerly Google Wave). 
+
+## Table Of Contents 
+
+* [[Features and Introduction]]
+* [[Installing Server with Docker]]
+* [[Installing Server from sources]]
+* [[JavaScript Client]]
+* [[Sessions and Users]]
+* [[Collaborative Data Models]]
+* [[Collaborative Text Editor]]
+* [[Search service]]
+* [[Extras]]
+
+
