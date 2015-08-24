@@ -19,7 +19,7 @@ The `onSwellRTReady()` method will be called when js file was fully loaded. The 
 
 ## Cookies and CORS
 
-If the JS client and your app are not in the same domain/subdomain you will get issues with some browser forcing the (Same Origin Policy)[https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy].
+If the JS client and your app are not in the same domain/subdomain you will get issues with some browser forcing the [Same Origin Policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy).
 
 
 ## WebSockets vs. Long-Polling

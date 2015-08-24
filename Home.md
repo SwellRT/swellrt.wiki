@@ -1,5 +1,5 @@
 
-![A](https://raw.githubusercontent.com/P2Pvalue/swellrt/gh-pages/images/logo-03-150.png)
+![](https://raw.githubusercontent.com/P2Pvalue/swellrt/gh-pages/images/logo-03-150.png)
 
 ## What is SwellRT?
 
@@ -9,11 +9,18 @@
 **SwellRT** provides both a *federated server infrastructure* as well as a *HTML/JavaScript client and rich-text editor*. An Android client is also provided with a text-editor still on basic stage of development.
 
 
+**A live example** is available in the [SwellRT Web site](http://swellrt.org)
+
 **SwellRT** is a fork of the [Apache Wave project](https://github.com/apache/incubator-wave) (former Google Wave). 
+
+See how to use a SwellRT text editor in the [[Step By Step Pad Example]]
+
+You can try the API using the Public Demo Server http://demo.swellrt.org 
 
 ## Table Of Contents 
 
 * [[Features and Introduction]]
+* [[Step By Step Pad Example]]
 * [[Installing Server with Docker]]
 * [[Installing Server from sources]]
 * [[JavaScript Client]]
