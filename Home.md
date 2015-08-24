@@ -1,11 +1,15 @@
 
-!()[http://p2pvalue.github.io/swellrt/images/logo-03-150.png]
+![A](https://raw.githubusercontent.com/P2Pvalue/swellrt/gh-pages/images/logo-03-150.png)
 
 ## What is SwellRT?
 
-**SwellRT** is an Open Source Framework to develop collaborative Real-Time applications with Rich-Text editing. **SwellRT** provides both a *federated server infrastructure* as well as a *HTML/JavaScript client and rich-text editor*. An Android client is also provided with a text-editor still on basic stage of development.
+**SwellRT** is an Open Source Framework to develop collaborative Real-Time applications with Rich-Text editing. 
 
-**SwellRT** is a fork of the [Apache Wave project](https://github.com/apache/incubator-wave) (formerly Google Wave). 
+
+**SwellRT** provides both a *federated server infrastructure* as well as a *HTML/JavaScript client and rich-text editor*. An Android client is also provided with a text-editor still on basic stage of development.
+
+
+**SwellRT** is a fork of the [Apache Wave project](https://github.com/apache/incubator-wave) (former Google Wave). 
 
 ## Table Of Contents 
 
