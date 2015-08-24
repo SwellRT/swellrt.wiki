@@ -13,8 +13,11 @@
 
 **SwellRT** is a fork of the [Apache Wave project](https://github.com/apache/incubator-wave) (former Google Wave). 
 
+
+## 4 Steps Pad Example
 See how to use a SwellRT text editor in the [[Step By Step Pad Example]]
 
+## Public Demo Server
 You can try the API using the Public Demo Server http://demo.swellrt.org 
 
 ## Table Of Contents 
