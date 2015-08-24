@@ -6,7 +6,10 @@
 **SwellRT** is an Open Source Framework to develop collaborative Real-Time applications with Rich-Text editing. 
 
 
-**SwellRT** provides both a *federated server infrastructure* as well as a *HTML/JavaScript client and rich-text editor*. An Android client is also provided with a text-editor still on basic stage of development.
+**SwellRT** provides
+- a *federated server infrastructure* 
+- a *HTML/JavaScript client and rich-text editor*
+- an Android client with a text-editor (still on basic stage of development)
 
 
 **A live example** is available in the [SwellRT Web site](http://swellrt.org)
