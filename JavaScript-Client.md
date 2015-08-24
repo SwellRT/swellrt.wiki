@@ -1,4 +1,7 @@
-Add the JS client in your web page:
+
+## Import JS Client script
+
+Add the script Tag in your web page:
 ```
 <script type="text/javascript" src="http://<swellrt-server-host>:<swellrt-server-port>/swellrt/swellrt.nocache.js"></script>
 ```

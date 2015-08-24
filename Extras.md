@@ -51,4 +51,4 @@ Where **options** is an object with optional following attributes:
 The function generates  #*numberOfAvatars* avatars. If there are more users than items to generate,
 the last avatar will be a composite, showing up to 4 avatars in the same box.
 
-This feature is backed up by the (Kune project)[https://github.com/comunes/gwt-initials-avatars].
+This feature is backed up by the [Kune project](https://github.com/comunes/gwt-initials-avatars).

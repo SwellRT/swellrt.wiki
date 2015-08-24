@@ -47,4 +47,4 @@ The server will be ready after following message is prompted:
  [java] 19069 [main] INFO org.eclipse.jetty.server.ServerConnector - Started ServerConnector@ae26011{HTTP/1.1}{localhost:9898}
 `
 
-For more info please check (Installing Apache Wave)[https://cwiki.apache.org/confluence/display/WAVE/Install+WIAB]
+For more info please check [Installing Apache Wave](https://cwiki.apache.org/confluence/display/WAVE/Install+WIAB)

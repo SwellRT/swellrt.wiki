@@ -118,4 +118,4 @@ The app should start a new session (and open a model) before resuming API operat
 
 ## Handling Sessions and Connections properly
 
-Applications must start using the API only after the first **SwellRT.events.NETWORK_CONNECTED** received. It means that a new session wont be ready until the network connectivity is up. A session start handler for success can be invoked before the actual server's first data is receiced.
+Applications must start using the API only after the first event **SwellRT.events.NETWORK_CONNECTED** received. It means that a new session wont be ready until the network connectivity is up. A session start handler for success can be invoked before the actual server's first data is receiced.
