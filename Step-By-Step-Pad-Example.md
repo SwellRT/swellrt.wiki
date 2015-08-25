@@ -1,4 +1,13 @@
 
+## Pad Example
+
+The following code illustrate how to add a real-time text editor (aka Pad)
+in your Web Site.
+
+You can run this example without changes, since it will use the SwellRT Demo Server.
+
+Enjoy it.
+
 ## Summary of Steps
 
 1. Load the Client Script
