@@ -48,7 +48,7 @@ Enjoy it.
 
 
     <script>
-        var connectedOnce = false;
+
 
         //
         // 2. Register API Callbacks for Networking
@@ -59,26 +59,6 @@ Enjoy it.
 
             SwellRT.on(SwellRT.events.NETWORK_CONNECTED, function() {            
                 log("Network connected");
-
-                if (!connectedOnce) {
-
-                    connectedOnce = true;
-
-
-                    // 
-                    // 4. Open a Data Model / Run the Editor
-                    //
-
-                    // This is the Pad's document in the SwellRT public site
-                    SwellRT.openModel("local.net/s+y7Ukjg1ktpA",
-                        
-                        function(model) {
-                            log("Model Opened")
-                            _model = model;
-                            _pad = SwellRT.editor("pad");
-                            _pad.edit(_model.root.get("doc"));
-                    });
-                }
             });
 
             SwellRT.on(SwellRT.events.NETWORK_DISCONNECTED, function(data)   {
@@ -95,7 +75,22 @@ Enjoy it.
             // 
             SwellRT.startSession("http://demo.swellrt.org", SwellRT.user.ANONYMOUS, "" ,                 
                 function(session) {                           
-                     log("Session started");                            
+                     log("Session started");     
+             
+                    // 
+                    // 4. Open a Data Model / Run the Editor
+                    //
+
+                    // This is the Pad's document in the SwellRT public site
+                    SwellRT.openModel("local.net/s+y7Ukjg1ktpA",
+                        
+                        function(model) {
+                            log("Model Opened")
+                            _model = model;
+                            _pad = SwellRT.editor("pad");
+                            _pad.edit(_model.root.get("doc"));
+                    });
+
                 });
 
         }
