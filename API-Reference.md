@@ -1,4 +1,13 @@
-## API Reference
+
+
+- [SwellRT.registerUser](#swellrtregisteruser)
+- [SwellRT.startSession](#swellrtstartsession)
+- [SwellRT.stopSession](#swellrtstopsession)
+- [SwellRT.openModel](#swellrtopenmodel)
+- [SwellRT.createModel](#swellrtcreatemodel)
+- [SwellRT.closeModel](#swellrtclosemodel)
+- [SwellRT.query](#swellrtquery)
+
 
 ### SwellRT.registerUser
 

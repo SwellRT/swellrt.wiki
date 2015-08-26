@@ -6,4 +6,5 @@
 - [[Collaborative Data Models]]
 - [[Collaborative Text Editor]]
 - [[Search service]]
+- [[API Reference]]
 - [[Extras]]
