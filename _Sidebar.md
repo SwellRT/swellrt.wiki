@@ -1,3 +1,4 @@
+- [[Home]]
 - [[Features and Introduction]]
 - [[Installing Server with Docker]]
 - [[Installing Server from sources]]
