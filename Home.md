@@ -34,6 +34,7 @@ You can try the API using the Public Demo Server http://demo.swellrt.org
 * [[Collaborative Data Models]]
 * [[Collaborative Text Editor]]
 * [[Search service]]
+* [[API Reference]]
 * [[Extras]]
 
 

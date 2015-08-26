@@ -1,8 +1,7 @@
 
 ## Creating and opening Data Models
 
-Data models are created in a session context with an unique ID. Pass to the `createModel()` method both callback methods for success and
-failure:
+Data models are created with an unique Id. Pass to the `createModel()` method a callback method to get the data model.
 
 ```
     // Store the modelId to retrive the data in future sessions
@@ -22,24 +21,17 @@ failure:
                 var root = SwellRT.model.root;
 
                 // ...
-            },
-
-            function(error) {
-
-              alert("Error creating collaborative data model instance "+error);
-
             });
 
 ```
 
-The return value of `createModel()` is the data model ID (a.k.a. Wave ID) and
-it's required later to close the model properly. The user who creates a data model is the *author*.
+The return value of `createModel()` is the data model Id It will be required later to close the model properly. The user who creates a data model is called the *author*.
 
 You must keep a local reference to the `model` object passed to the *success* callback method. In this documentation we keep that reference as
 a local attribute of the SwellRT global object: `SwellRT.model`.
 
 
-To open an existing data model instance you must provide the ID and both callbacks:
+To open an existing data model instance you must provide the data model Id and an *onReady* callback function:
 
 ```
         // We pass the ID as first parameter
@@ -54,16 +46,10 @@ To open an existing data model instance you must provide the ID and both callbac
 
                 // ...
 
-            },
-
-            function(error) {
-
-              alert("Error openning collaborative data model instance "+error);
-
             });
 ```
 
-Close the collaborative model instance using the provided ID. This method will dispose server's connection and resources:
+Close the collaborative model instance using the data model Id.
 
 ```
     SwellRT.closeModel("local.net/dummy+Xxn3-XupCUA");

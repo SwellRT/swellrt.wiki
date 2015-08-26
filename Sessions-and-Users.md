@@ -1,10 +1,17 @@
 
 
 
-## Creating Users
+## Users 
 
-SwellRT apps will use the API in behalf of participants. Participants have an email-like address belonging to a specific server *e.g. @demo.swellrt.org*
+SwellRT apps will use the API in behalf of participants
+
+Users have an email-like address belonging to a specific server *e.g. @demo.swellrt.org*
+
 The default domain in SwellRT local servers is *@local.net*. Please see the README.wave and original [Wave protocol](https://people.apache.org/~al/wave_docs/ApacheWaveProtocol-0.4.pdf) for more information.
+
+
+
+### Creating new Users
 
 Use the `registerUser()`method to create new accounts in a SwellRT server.
 
@@ -12,7 +19,7 @@ Use the `registerUser()`method to create new accounts in a SwellRT server.
 ```
 SwellRT.registerUser("http://demo.swellrt.org, "myuser", "password",
 
-    function() {
+    function(user) {
 
         // Success Callback
 
@@ -31,15 +38,18 @@ SwellRT.registerUser("http://demo.swellrt.org, "myuser", "password",
 
 In that example, the whole user account name will be *mysuer@demo.swellrt.org*. The API appends automatically the server's domain to each new user name.
 
-## User Sessions
+## Sessions
 
 Sessions are user-authenticated connections to a SwellRT server. API operations with collaborative data models must be performed within a session.
+
+![](https://github.com/P2Pvalue/swellrt/wiki/session-flow.png)
+
 
 Start a session in the SwellRT Server providing the participant's credentials.
 ```
   SwellRT.startSession("http://demo.swellrt.org", "myuser", "password",
 
-      function(sessionId) {
+      function(sessionInfo) {
 
         // Success Callback
 
@@ -58,7 +68,7 @@ To stop the session and to get disconected from the server use the `stopSession(
  SwellRT.stopSession();
 ```
 
-## Anonymous Sessions
+### Anonymous Sessions
 
 To start an anonymous sessions use the user *SwellRT.user.ANONYMOUS* and empty password. The session will be valid during the browser session.
 
@@ -70,10 +80,14 @@ To start an anonymous sessions use the user *SwellRT.user.ANONYMOUS* and empty p
 
 
 
-## Handling Network Status
+## Session Workflow and Network Events
 
-SwellRT requires a reliable network connection to work smoothly. Client apps must be aware of any network issue in order to
-take control of the UI and provide effective feedback to the users.
+
+During a session, applications (and users) will work with collaborative data models. Since they are live objects, applications must be aware of network issues.
+Following diagram shows how network status events must be handled.
+
+![](https://github.com/P2Pvalue/swellrt/wiki/global-events.png)
+
 
 The API allows to set different event handlers to let apps control network issues through a global handler register method:
 
@@ -115,7 +129,3 @@ Event triggered on fatal exception in the client or server. You should stop your
 The app should start a new session (and open a model) before resuming API operations.
 
 
-
-## Handling Sessions and Connections properly
-
-Applications must start using the API only after the first event **SwellRT.events.NETWORK_CONNECTED** received. It means that a new session wont be ready until the network connectivity is up. A session start handler for success can be invoked before the actual server's first data is receiced.

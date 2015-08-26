@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="210mm"
+   height="297mm"
+   id="svg2"
+   version="1.1"
+   inkscape:version="0.48.4 r9939"
+   sodipodi:docname="global-events.svg">
+  <defs
+     id="defs4" />
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1.4"
+     inkscape:cx="402.28316"
+     inkscape:cy="731.95286"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:snap-to-guides="true"
+     inkscape:window-width="1867"
+     inkscape:window-height="1056"
+     inkscape:window-x="53"
+     inkscape:window-y="24"
+     inkscape:window-maximized="1" />
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Capa 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <text
+       xml:space="preserve"
+       style="font-size:14px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="63.57143"
+       y="101.6479"
+       id="text2987"
+       sodipodi:linespacing="125%"><tspan
+         sodipodi:role="line"
+         id="tspan2989"
+         x="63.57143"
+         y="101.6479" /></text>
+    <text
+       xml:space="preserve"
+       style="font-size:14px;font-style:normal;font-weight:normal;line-height:122.00000286%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="340.54291"
+       y="256.93875"
+       id="text2991-3"
+       sodipodi:linespacing="122%"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         sodipodi:role="line"
+         id="tspan2993-9"
+         x="340.54291"
+         y="256.93875"
+         style="font-size:12px;line-height:122.00000286%">FATAL_EXCEPTION</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:14px;font-style:normal;font-weight:normal;line-height:122.00000286%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="329.08453"
+       y="170.50575"
+       id="text2991-3-6"
+       sodipodi:linespacing="122%"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         sodipodi:role="line"
+         id="tspan2993-9-5"
+         x="329.08453"
+         y="170.50575"
+         style="font-size:12px;line-height:122.00000286%">DATA_STATUS_CHANGED</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:14px;font-style:normal;font-weight:normal;line-height:122.00000286%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="84.873474"
+       y="102.64858"
+       id="text2991-3-6-8"
+       sodipodi:linespacing="122%"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         sodipodi:role="line"
+         id="tspan2993-9-5-7"
+         x="84.873474"
+         y="102.64858"
+         style="font-size:12px;line-height:122.00000286%">NETWORK_CONNECTED</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:14px;font-style:normal;font-weight:normal;line-height:122.00000286%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="79.653053"
+       y="261.21994"
+       id="text2991-3-6-8-2"
+       sodipodi:linespacing="122%"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         sodipodi:role="line"
+         id="tspan2993-9-5-7-4"
+         x="79.653053"
+         y="261.21994"
+         style="font-size:12px;line-height:122.00000286%">NETWORK_DISCONECTED</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:14px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="76.396278"
+       y="170.51021"
+       id="text2991-9"
+       sodipodi:linespacing="125%"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         sodipodi:role="line"
+         id="tspan2993-6"
+         x="76.396278"
+         y="170.51021">Resume Work on </tspan><tspan
+         sodipodi:role="line"
+         x="76.396278"
+         y="188.01021"
+         id="tspan3976">Collaborative Data Model</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:14px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="70.411766"
+       y="325.9743"
+       id="text2991-9-1"
+       sodipodi:linespacing="125%"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         sodipodi:role="line"
+         id="tspan2993-6-6"
+         x="70.411766"
+         y="325.9743">Stand by Work on </tspan><tspan
+         sodipodi:role="line"
+         x="70.411766"
+         y="343.4743"
+         id="tspan3976-4">Collaborative Data Model</tspan></text>
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.32447469px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       id="rect2985-0-2"
+       width="161.98724"
+       height="42.944523"
+       x="77.57782"
+       y="75.175621"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.3444978px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       id="rect2985-0-2-9"
+       width="182.6815"
+       height="42.9245"
+       x="69.016396"
+       y="235.18562"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.3444978px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       id="rect2985-0-2-9-5"
+       width="182.6815"
+       height="42.9245"
+       x="306.51642"
+       y="233.04277"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.3444978px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       id="rect2985-0-2-9-4"
+       width="182.6815"
+       height="42.9245"
+       x="310.80212"
+       y="145.18564"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <text
+       xml:space="preserve"
+       style="font-size:14px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="521.67969"
+       y="169.54572"
+       id="text2991-9-6"
+       sodipodi:linespacing="125%"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         sodipodi:role="line"
+         x="521.67969"
+         y="169.54572"
+         id="tspan3976-2">Check data ACK from server</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:14px;font-style:normal;font-weight:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Sans"
+       x="325.02451"
+       y="327.58142"
+       id="text2991-9-6-6"
+       sodipodi:linespacing="125%"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90"><tspan
+         sodipodi:role="line"
+         x="325.02451"
+         y="327.58142"
+         id="tspan3976-2-8">Stop working on </tspan><tspan
+         sodipodi:role="line"
+         x="325.02451"
+         y="345.08142"
+         id="tspan4139">Collaborative Data Model</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 156.42857,118.79075 0.71429,38.57143"
+       id="path4145"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 160,198.07647 0,37.14285"
+       id="path4149"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 253.57143,170.21932 57.14286,0"
+       id="path4151"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 493.57143,166.6479 18.57143,0"
+       id="path4153"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 256.42857,193.79075 50,56.42857 0.71429,-0.71428"
+       id="path4155"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 161.42857,278.79075 -0.71428,32.85715"
+       id="path4157"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="M 67.857143,331.6479 32.142857,332.36218 30,93.076467 77.142857,93.790753"
+       id="path4159"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 249.28571,321.6479 57.14286,-70.71429"
+       id="path4161"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 397.85714,278.07647 0,35.71428"
+       id="path4163"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 612.85714,178.79075 1.42857,157.85715 -105,0"
+       id="path4165"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 151.42857,149.50504 5.71429,7.85714 5.71428,-7.85714"
+       id="path4167"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 154.28572,227.00504 5.71429,7.85714 5.71428,-7.85714"
+       id="path4167-7"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 155,305.57647 5.71429,7.85714 5.71428,-7.85714"
+       id="path4167-4"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 69.397893,99.328651 8.098384,-5.36693 -7.601008,-6.050812"
+       id="path4167-9"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 303.09366,175.9282 8.09839,-5.36693 -7.60101,-6.05082"
+       id="path4167-9-8"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 505.23652,172.35676 8.09838,-5.36693 -7.601,-6.05081"
+       id="path4167-9-3"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 392.14286,306.29075 5.71429,7.85714 5.71428,-7.85714"
+       id="path4167-7-4"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 296.85444,249.32924 9.68131,0.81246 -2.20995,-9.46065"
+       id="path4167-9-8-9"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 304.09579,260.44876 1.83625,-9.54023 -9.64187,1.1925"
+       id="path4167-9-8-9-9"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 516.80623,331.5836 -8.00362,5.50726 7.70531,5.91743"
+       id="path4167-9-8-1"
+       inkscape:connector-curvature="0"
+       inkscape:export-filename="/home/pablojan/Development/projects/swellrt.wiki/global-events.png"
+       inkscape:export-xdpi="90"
+       inkscape:export-ydpi="90" />
+  </g>
+</svg>
