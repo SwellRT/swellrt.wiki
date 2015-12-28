@@ -31,3 +31,6 @@ If you want to force disabling WebSockets, call the following method just before
 SwellRT.useWebSocket(false);
 ```
 
+## Detecting obsolete JavaScript clients
+
+In some situations cached versions of the JavaScript client library became obsolete. In order to avoid further issues and allowing apps to reload the Js client, a global FATAL_EXCEPTION is raised with the value `data.cause = CLIENT_UPGRADE`. 
