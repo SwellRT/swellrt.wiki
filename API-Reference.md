@@ -28,7 +28,7 @@ SwellRT.createUser("http://swellrt.mydomain.net",
         id: "elvis",            // (Required) the user id for SwellRT
         password: "_password_", // (Optional)
         email: "elvis@mydomain.net", // (Optional) an email address
-        locale: "en_EN",             // (Optional) the locale
+        locale: "en_GB",             // (Optional) the locale
         avatar_data: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image 
         
     },
@@ -72,7 +72,7 @@ SwellRT.updateUserProfile(
 
     {
         email: "elvis@mydomain.net", // (Optional) an email address
-        locale: "en_EN",             // (Optional) the locale
+        locale: "en_GB",             // (Optional) the locale
         avatar_data: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image 
         
     },
