@@ -9,7 +9,7 @@
 - [SwellRT.query](#swellrtquery)
 
 
-### SwellRT.registerUser
+### SwellRT.registerUser (deprecated)
 
 
 **Syntax**: SwellRT.registerUser(`serverUrl`, `user`, `password`, `onSuccess`, `onFailure`)
@@ -26,10 +26,123 @@ Create a new user in a SwellRT server.
 | `onFailure` | `function(e:String)`callback function receiving the error code: `INVALID_USERNAME_EXCEPTION`, `SERVICE_EXCEPTION`   |
 
 
-
 If the request can't be sent to the server a `REQUEST_EXCEPTION` is thrown.
 
 
+
+
+### createUser
+
+**SwellRT.createUser**(`serverURL`, `parameters`, `onComplete`)
+
+Create a new user account.
+
+```
+SwellRT.createUser("http://swellrt.mydomain.net",
+
+    // Parameters
+
+    {
+        id: "elvis",            // (Required) the user id for SwellRT
+        password: "_password_", // (Optional)
+        email: "elvis@mydomain.net", // (Optional) an email address
+        locale: "en_EN",             // (Optional) the locale
+        avatar_data: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image 
+        
+    },
+
+    // onComplete callback
+
+    function(res) {
+
+        if (res.error) {
+
+            if (res.error == "ACCOUNT_ALREADY_EXISTS") {
+
+            }
+
+            console.log(error);
+
+        } else if (res.data) {
+
+           // data.avatar_url = (relative path) '/swell/account/elvis/avatar/<filename>.png'
+           // data.email
+        }
+
+    });
+```
+
+**Error Codes**: `"ACCOUNT_ALREADY_EXISTS"`, `"ACCOUNT_ID_WRONG_SYNTAX"`,`"INVALID_EMAIL_ADDRESS"`
+
+
+
+
+### updateUserProfile
+
+**SwellRT.updateUserProfile**(`parameters`, `onComplete`)
+
+Update the profile data of the current logged in user. To change the user's password see the `setPassword(...)` function.
+
+```
+SwellRT.updateUserProfile(
+
+    // Parameters
+
+    {
+        email: "elvis@mydomain.net", // (Optional) an email address
+        locale: "en_EN",             // (Optional) the locale
+        avatar_data: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image 
+        
+    },
+
+    // onComplete callback
+
+    function(res) {
+
+        if (res.error) {
+
+            console.log(error);
+
+        } else if (res.data) {
+
+           // data.avatar_url = (relative path) '/swell/account/elvis/avatar/<filename>.png'
+           // data.email
+        }
+
+    });
+```
+
+**Error Codes**: `"INVALID_EMAIL_ADDRESS"`
+
+
+### getUserProfile
+
+**SwellRT.getUserProfile**(`onComplete`)
+
+Gets the profile data from the current logged in user.
+
+```
+SwellRT.getUserProfile(
+    
+    // onComplete callback
+
+    function(res) {
+
+        if (res.error) {
+
+            console.log(error);
+
+        } else if (res.data) {
+
+           // data.avatar_url 
+           // data.email
+           // data.locale 
+
+        }
+
+    });
+
+```
 
 
 ### SwellRT.startSession
