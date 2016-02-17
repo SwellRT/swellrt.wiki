@@ -1,32 +1,14 @@
 
 
-- [SwellRT.registerUser](#swellrtregisteruser)
-- [SwellRT.startSession](#swellrtstartsession)
-- [SwellRT.stopSession](#swellrtstopsession)
-- [SwellRT.openModel](#swellrtopenmodel)
-- [SwellRT.createModel](#swellrtcreatemodel)
-- [SwellRT.closeModel](#swellrtclosemodel)
-- [SwellRT.query](#swellrtquery)
-
-
-### SwellRT.registerUser (deprecated)
-
-
-**Syntax**: SwellRT.registerUser(`serverUrl`, `user`, `password`, `onSuccess`, `onFailure`)
-
-
-Create a new user in a SwellRT server. 
-
-| Parameter   | Description |
-| :---------- | :---------- |
-| `serverUrl` | URL to the server including protocol (http or https) and port. Example: *http://demo.swellrt.org*. |
-| `user`      | User name with syntax *name[@domain]*. If domain is not specified, the server's SwellRT domain will be used. |
-| `password`  | User password. |
-| `onSuccess` | `function(user:String)` callback function receiving the full user name. |
-| `onFailure` | `function(e:String)`callback function receiving the error code: `INVALID_USERNAME_EXCEPTION`, `SERVICE_EXCEPTION`   |
-
-
-If the request can't be sent to the server a `REQUEST_EXCEPTION` is thrown.
+- [createUser](#createuser)
+- [updateUserProfile](#updateuserprofile)
+- [getUserProfile](#getuserprofile)
+- [startSession](#swellrtstartsession)
+- [stopSession](#swellrtstopsession)
+- [openModel](#swellrtopenmodel)
+- [createModel](#swellrtcreatemodel)
+- [closeModel](#swellrtclosemodel)
+- [query](#swellrtquery)
 
 
 
