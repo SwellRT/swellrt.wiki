@@ -1,7 +1,7 @@
 
 
 
-## Users 
+## Users
 
 SwellRT apps will use the API in behalf of participants
 
@@ -78,8 +78,6 @@ To start an anonymous sessions use the user *SwellRT.user.ANONYMOUS* and empty p
 ```
 
 
-
-
 ## Session Workflow and Network Events
 
 
@@ -128,4 +126,38 @@ probably a communication problem exists and the app should prevent further use o
 Event triggered on fatal exception in the client or server. You should stop your app. You can check `data.cause` for more information.
 The app should start a new session (and open a model) before resuming API operations.
 
+## Setting email address
 
+Users can set their email address with:
+
+```
+SwellRT.setUserEmail('useremail@address.net', function(success){console.log('success', success)}, function(error){console.log('error', error)})
+```
+
+## Password change and password reset
+
+There are two ways of changing an user password. SwellRT allows this to be done under two circunstances:
+
+### The user has set her email address
+
+If an user has lost her password but has set her email address, an email with a custimizable recover password URL can be sent to the email address with the following command:
+
+```
+SwellRT.recoverPassword('useremail@domain.net','http://myappserver.net/recovery?token=$token&user-id=$user-id', function(success){console.log('success', success)}, function(error){console.log('error', error)});
+```
+where the second parameter is an arbitrary url where $token and $user-id will be replaced by the actual recovery secret token and the user id
+
+then, the token passed through the url can be used to set a new password:
+
+```
+SwellRT.setPassword("<user-id>","<the-token>", "<new-password>",  function(success){console.log('success', success)}, function(error){console.log('error', error)});
+```
+
+### The user has access to the previous password
+
+Passing the current password an user can also change the password
+
+
+```
+SwellRT.setPassword("<user-id>","<old-password>", "<new-password>",  function(success){console.log('success', success)}, function(error){console.log('error', error)});
+```
