@@ -9,8 +9,8 @@
 - [createModel](#swellrtcreatemodel)
 - [closeModel](#swellrtclosemodel)
 - [query](#swellrtquery)
-- [recoverPassword](#recoverPassword)
-- [setPassword](#setPassword)
+- [recoverPassword](#recoverpassword)
+- [setPassword](#setpassword)
 
 
 
