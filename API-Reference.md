@@ -29,8 +29,8 @@ SwellRT.createUser("http://swellrt.mydomain.net",
         password: "_password_", // (Optional)
         email: "elvis@mydomain.net", // (Optional) an email address
         locale: "en_GB",             // (Optional) the locale
-        avatar_data: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image 
-        
+        avatar_data: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image
+
     },
 
     // onComplete callback
@@ -73,8 +73,8 @@ SwellRT.updateUserProfile(
     {
         email: "elvis@mydomain.net", // (Optional) an email address
         locale: "en_GB",             // (Optional) the locale
-        avatar_data: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image 
-        
+        avatar_data: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image
+
     },
 
     // onComplete callback
@@ -105,7 +105,7 @@ Gets the profile data from the current logged in user.
 
 ```
 SwellRT.getUserProfile(
-    
+
     // onComplete callback
 
     function(res) {
@@ -116,9 +116,9 @@ SwellRT.getUserProfile(
 
         } else if (res.data) {
 
-           // data.avatar_url 
+           // data.avatar_url
            // data.email
-           // data.locale 
+           // data.locale
 
         }
 
@@ -131,7 +131,7 @@ SwellRT.getUserProfile(
 
 **Syntax**: SwellRT.startSession(`serverUrl`, `user`, `password`, `onSuccess`, `onFailure`)
 
-Starts a new session in the server and opens the communication channel. 
+Starts a new session in the server and opens the communication channel.
 Anonymous sessions can be started using as user the constant `SwellRT.user.ANONYMOUS` and an empty password.
 Further API operations can be done as soon as the `onSuccess` callback is invoked.
 
@@ -154,7 +154,7 @@ If the request can't be sent to the server a `REQUEST_EXCEPTION` is thrown.
 
 **Syntax**: SwellRT.stopSession()
 
-Stops the current user session closing the communications channel and disposing all uncommited data. 
+Stops the current user session closing the communications channel and disposing all uncommited data.
 
 If there is no session already started a `SESSION_NOT_STARTED_EXCEPTION` is thrown.
 
@@ -167,7 +167,7 @@ If there is no session already started a `SESSION_NOT_STARTED_EXCEPTION` is thro
 
 **Syntax**: SwellRT.openModel(`dataModelId`, `onReady`)
 
-Open or create a collaborative data model. 
+Open or create a collaborative data model.
 
 
 | Parameter   | Description |
@@ -175,9 +175,9 @@ Open or create a collaborative data model.
 | `dataModelId` | Id of a collaborative data model. It it doesn't exist it will be created. |
 | `onReady` | `function(dataModel:Object)` callback function receiving the collaborative data model object |
 
-A `INVALID_ID_EXCEPTION` is thrown if data model id has a wrong syntax. 
+A `INVALID_ID_EXCEPTION` is thrown if data model id has a wrong syntax.
 
-A `NETWORK_EXCEPTION` is thrown if server connection is not available. 
+A `NETWORK_EXCEPTION` is thrown if server connection is not available.
 
 A `SESSION_NOT_STARTED_EXCEPTION` is thrown if no session is already started.
 
@@ -191,14 +191,14 @@ If the operation is refused by the server an exception will be notified as a `Sw
 
 **Syntax**: SwellRT.createModel(`onReady`)
 
-Create a new collaborative data model. 
+Create a new collaborative data model.
 
 | Parameter   | Description |
 | :---------- | :---------- |
 | `onReady` | `function(dataModel:Object)` callback function receiving the collaborative data model object |
 
 
-A `NETWORK_EXCEPTION` is thrown if server connection is not available. 
+A `NETWORK_EXCEPTION` is thrown if server connection is not available.
 
 A `SESSION_NOT_STARTED_EXCEPTION` is thrown if no session is already started.
 
@@ -217,7 +217,7 @@ Close a collaborative data model. Any further operation in the collaborative dat
 | :---------- | :---------- |
 | `dataModelId` | Id of a collaborative data model. |
 
-An `INVALID_ID_EXCEPTION` is thrown if data model id has a wrong syntax, doesn't exist or it is not opened. 
+An `INVALID_ID_EXCEPTION` is thrown if data model id has a wrong syntax, doesn't exist or it is not opened.
 
 A `SESSION_NOT_STARTED_EXCEPTION` is thrown if no session is already started.
 
@@ -242,3 +242,30 @@ A `SESSION_NOT_STARTED_EXCEPTION` is thrown if no session is already started.
 
 A `REQUEST_EXCEPTION` is thrown if the request can't be sent to the server
 
+### SwellRT.recoverPassword
+
+**Syntax**: SwellRT.recoverPassword(`userEmail`, `recoverUrl`,  `onSuccess`, `onFailure`)
+
+Send an email to the user with email `userEmail` with a custom link created from `recoverUrl` to reestablish her password.
+
+| Parameter    | Description                                                                                                                                                                                               |
+| :----------  | :----------                                                                                                                                                                                               |
+| `userEmail`  | Email address of the user that wants to recover her password. It sould be registered in her profile.                                                                                                      |
+| `recoverUrl` | the URL to reestablish the password. It should have the following syntax: `*$token*$user-id*`. Server will replace `$token` and `$user-id` by actual token and user-id before sharing it with `userEmail` |
+| `onSuccess`  | `function(result:Object)` callback function receiving the JSON result object.                                                                                                                             |
+| `onFailure`  | `function(e:String)`callback function receiving the error code: `SERVICE_EXCEPTION`                                                                                                                       |
+
+### SwellRT.setPassword
+
+Changes the password if the user knows previous password or has a recovery token from recoverPassword method.
+
+**Syntax**: SwellRT.setPassword(`user`, `token`, `newPassword`,  `onSuccess`, `onFailure`)
+**Syntax**: SwellRT.setPassword(`user`, `oldPassword`, `newPassword`,  `onSuccess`, `onFailure`)
+
+| Parameter     | Description                                                                                                  |
+| :----------   | :----------                                                                                                  |
+| `user`        | User name with syntax *name[@domain]*. If domain is not specified, the server's SwellRT domain will be used. |
+| `token`       | Recovery token obtaineed by `SwellRT.recoverPassword` method                                                 |
+| `oldPassword` | Users current password to authorize the password change                                                      |
+| `onSuccess`   | `function(result:Object)` callback function receiving the JSON result object.                                |
+| `onFailure`   | `function(e:String)`callback function receiving the error code: `SERVICE_EXCEPTION`                          |
