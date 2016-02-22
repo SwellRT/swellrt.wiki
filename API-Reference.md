@@ -3,8 +3,11 @@
 - [createUser](#createuser)
 - [updateUserProfile](#updateuserprofile)
 - [getUserProfile](#getuserprofile)
-- [startSession](#swellrtstartsession)
-- [stopSession](#swellrtstopsession)
+- [login](#login)
+- [resume](#resume)
+- [logout](#logout)
+- [startSession (Deprecated)](#swellrtstartsession)
+- [stopSession (Deprecated)](#swellrtstopsession)
 - [openModel](#swellrtopenmodel)
 - [createModel](#swellrtcreatemodel)
 - [closeModel](#swellrtclosemodel)
@@ -29,7 +32,7 @@ SwellRT.createUser("http://swellrt.mydomain.net",
         password: "_password_", // (Optional)
         email: "elvis@mydomain.net", // (Optional) an email address
         locale: "en_GB",             // (Optional) the locale
-        avatar_data: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image 
+        avatarData: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image 
         
     },
 
@@ -47,7 +50,7 @@ SwellRT.createUser("http://swellrt.mydomain.net",
 
         } else if (res.data) {
 
-           // data.avatar_url = (relative path) '/swell/account/elvis/avatar/<filename>.png'
+           // data.avatarUrl = (relative path) '/swell/account/elvis/avatar/<filename>.png'
            // data.email
         }
 
@@ -73,7 +76,7 @@ SwellRT.updateUserProfile(
     {
         email: "elvis@mydomain.net", // (Optional) an email address
         locale: "en_GB",             // (Optional) the locale
-        avatar_data: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image 
+        avatarData: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image 
         
     },
 
@@ -87,12 +90,15 @@ SwellRT.updateUserProfile(
 
         } else if (res.data) {
 
-           // data.avatar_url = (relative path) '/swell/account/elvis/avatar/<filename>.png'
+           // data.avatarUrl = (absolute path) 'http://api.swellrt.org/swell/account/elvis/avatar/<filename>.png'
            // data.email
         }
 
     });
 ```
+
+
+To delete any value, update with empty value, e.g. `avatarData : ""`.
 
 **Error Codes**: `"INVALID_EMAIL_ADDRESS"`
 
@@ -116,10 +122,117 @@ SwellRT.getUserProfile(
 
         } else if (res.data) {
 
-           // data.avatar_url 
+           // data.avatarUrl 
            // data.email
            // data.locale 
 
+        }
+
+    });
+
+```
+
+
+### login
+
+**SwellRT.login**(`parameters`, `onComplete`)
+
+Start a session with an user and password credentials.
+On success, returns the user's profile data and the session token.
+
+```
+SwellRT.login(
+    
+    // Parameters
+
+    {
+        id : "elvis@swellrt.org",
+        password : "the-password"
+    },
+
+
+    // onComplete callback
+
+    function(res) {
+
+        if (res.error) {
+
+            console.log(error);
+
+        } else if (res.data) {
+
+           // data.sessionId (the session token)
+           // data.email
+           // data.locale 
+
+        }
+
+    });
+
+```
+**Error Codes**: `"LOGIN_FAILED"`, `"INVALID_ACCOUNT_ID_SYNTAX"`, `"MISSING_PARAMETER"`
+
+
+### resume
+
+**SwellRT.resume**(`onComplete`)
+
+Resume a session already started if the server still keep it.
+On success, returns the user's profile data and the session token.
+
+```
+SwellRT.login(
+    
+    // Parameters
+
+    {
+        id : "elvis@swellrt.org",
+        password : "the-password"
+    },
+
+
+    // onComplete callback
+
+    function(res) {
+
+        if (res.error) {
+
+            console.log(error);
+
+        } else if (res.data) {
+
+           // data.sessionId (the session token)
+           // data.email
+           // data.locale 
+
+        }
+
+    });
+
+```
+
+### logout
+
+**SwellRT.logout**(`onComplete`)
+
+Closes the user session with the server and cleans up all the connections
+and data related in the browser.
+
+```
+SwellRT.logout(
+    
+
+    // onComplete callback
+
+    function(res) {
+
+        if (res.error) {
+
+            console.log(error);
+
+        } else if (res.data.status == "SESSION_CLOSED") {
+
+           // the server has closed the session
         }
 
     });
