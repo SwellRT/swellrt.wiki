@@ -20,7 +20,6 @@ It is still not complete but it is shown here for review purposes.
 - [createUser](#createuser)
 - [updateUserProfile](#updateuserprofile)
 - [getUserProfile](#getuserprofile)
-
 - [login](#login)
 - [resume](#resume)
 - [logout](#logout)
