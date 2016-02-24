@@ -209,7 +209,7 @@ SwellRT.createUser(
     // Parameters
 
     {
-        id: "elvis@swellrt.org",// (Required) the user id for SwellRT
+        id: "elvis",// (Required) the user id
         password: "_password_", // (Optional)
         email: "elvis@mydomain.net", // (Optional) an email address
         locale: "en_GB",             // (Optional) the locale

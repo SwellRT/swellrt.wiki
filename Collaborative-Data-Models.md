@@ -171,12 +171,67 @@ map.remove("key");
 
 ### Lists
 
-Lists provide folliwing methods:
+Lists provide following methods:
 ```
 var observable_object = list.add(<observable object>, <index>);
 var observable_object = list.get(<index>);
 list.size();
 list.remove(<index>);
+```
+
+### Files / Attachments
+
+SwellRT supports storage of files (images, documents, etc) in collaborative data models.
+
+Create a new object to upload the file to the server:
+
+```
+// Get a HTML5 File object from an input element.
+var inputFile = document.getElementById("inputFileElementId").files[0];
+
+
+// Upload the file and get the SwellRT's file object
+SwellRT.model.createFile(inputFile, function(response) {
+
+    if (response.error) {
+        // The file couldn't be uploaded
+    } else {
+        // Get the reference to the SwellRT File object
+        var swellFile = response;
+
+        // Now the file can be attached to the model
+        SwellRT.model.root.put("myFile", swellFile);
+
+        // Get the URL to download the file
+        swellFile.getUrl();
+    }
+
+});
+```
+
+To change an existing file already attached in the data model is preferable to
+overwrite that existing one value with a new file object:
+
+
+```
+var currentSwellFile = SwellRT.model.root.get("myFile");
+
+SwellRT.model.createFile(inputFile, function(response) {
+
+    if (response.error) {
+        // The file couldn't be uploaded
+    } else {
+        // Get the reference to the SwellRT File object
+        var newSwellFile = response;
+
+        // Now the file can be attached to the model
+        currentSwellFile.setValue(newSwellFile);
+
+        // Get the URL to the new file
+        currentSwellFile.getUrl();
+    }
+
+});
 ```
 
 ### Text Documents
