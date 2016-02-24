@@ -224,7 +224,7 @@ SwellRT.model.createFile(inputFile, function(response) {
         // Get the reference to the SwellRT File object
         var newSwellFile = response;
 
-        // Now the file can be attached to the model
+        // Overwrite the current value with the new file object
         currentSwellFile.setValue(newSwellFile);
 
         // Get the URL to the new file
