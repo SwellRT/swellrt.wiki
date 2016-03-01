@@ -286,7 +286,7 @@ To delete any value, update with empty value, e.g. `avatarData : ""`.
 
 **SwellRT.getUserProfile**(`onComplete`)
 
-Gets the profile data from the current logged in user.
+Gets the profile data from the current logged in use.
 
 ```
 SwellRT.getUserProfile(
@@ -304,6 +304,35 @@ SwellRT.getUserProfile(
            // data.avatarUrl 
            // data.email
            // data.locale
+
+        }
+
+    });
+
+```
+
+**SwellRT.getUserProfile**(`array of users`,`onComplete`)
+
+Gets the profile data of a list of provided users
+
+
+```
+SwellRT.getUserProfile(
+
+    
+    ['mike@mydomain.net', 'elvis@mydomain.net', ... ],
+
+    // onComplete callback
+
+    function(res) {
+
+        if (res.error) {
+
+            console.log(error);
+
+        } else if (res.data) {
+
+           // data = array of profile data
 
         }
 
