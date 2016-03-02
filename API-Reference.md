@@ -8,8 +8,8 @@
 - [createModel](#swellrtcreatemodel)
 - [closeModel](#swellrtclosemodel)
 - [query](#swellrtquery)
-- [recoverPassword](#recoverpassword)
-- [setPassword](#setpassword)
+- [recoverPassword](#swellrtrecoverpassword)
+- [setPassword](#swellrtsetpassword)
 
 
 **New API calls**
