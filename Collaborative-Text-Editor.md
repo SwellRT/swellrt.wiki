@@ -19,6 +19,7 @@ text.delete(2,3);   // Delete one character starting at location 2.
 text.newLine(3);    // Insert a new line.
 text.size();        // Returns the size of the document, tags are counted as locations.
 text.xml();         // Returns the XML as string.
+text.text(0, text.size()); // Returns plain text between two locations.
 ```
 
 Wave's documents supports annotations relative to a range of locations:
