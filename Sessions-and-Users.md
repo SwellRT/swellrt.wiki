@@ -11,7 +11,7 @@ The default domain in SwellRT local servers is *@local.net*. Please see the READ
 
 
 
-### Creating new Users
+### Creating new Users (Deprecated! please use [createUser](https://github.com/P2Pvalue/swellrt/wiki/API-Reference#createuser) method)
 
 Use the `registerUser()`method to create new accounts in a SwellRT server.
 
