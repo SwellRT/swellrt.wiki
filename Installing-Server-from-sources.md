@@ -12,7 +12,7 @@ Clone this repo, go into the created folder and follow these steps:
 
 0. Clone Project repo and go to project's folder
 
-  `git clone git@github.com:P2Pvalue/swellrt.git`
+  `git clone git://github.com/P2Pvalue/swellrt.git --depth=1`
 
 1. Get Third Party Dependencies:
 
