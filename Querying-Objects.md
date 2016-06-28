@@ -1,11 +1,11 @@
 Users can query the server to look up collaborative objects following some conditions. Use the `SwellRT.query(query, onSuccess, onFailure)` method.
-Users only have access -and can retrieve- those objects in which they are participating. 
+Users only have access -and can retrieve- those objects in which they are participating.
 The *query* parameter can be both a string or a JavaScript object standing for a MondoDB query expression.
 
 
 ```
 
-// Get all data models for the logged in user
+// Get all objects for the logged in user
 
 SwellRT.query("{}",
 
@@ -23,7 +23,7 @@ SwellRT.query("{}",
 
 ```
 
-Data models are represented as JSON objects:
+Objects are represented as JSON objects:
 
 ```
 {"result":[
