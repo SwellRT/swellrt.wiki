@@ -13,7 +13,7 @@ Enjoy it.
 1. Load the Client Script
 2. Register API Callbacks for Networking
 3. Open a Session
-4. Open a Data Model / Run the Editor
+4. Open a Collaborative Data Model & Run the Text Editor
 
 ## Source Code
 
@@ -70,20 +70,20 @@ Enjoy it.
             });
 
 
-            // 
+            //
             // 3. Open a Session
-            // 
+            //
             SwellRT.startSession("http://demo.swellrt.org", SwellRT.user.ANONYMOUS, "" ,                 
                 function(session) {                           
                      log("Session started");     
-             
-                    // 
+
+                    //
                     // 4. Open a Data Model / Run the Editor
                     //
 
                     // This is the Pad's document in the SwellRT public site
                     SwellRT.openModel("local.net/s+y7Ukjg1ktpA",
-                        
+
                         function(model) {
                             log("Model Opened")
                             _model = model;

@@ -63,7 +63,7 @@ If there is no session already started a `SESSION_NOT_STARTED_EXCEPTION` is thro
 
 **Syntax**: SwellRT.resumeSession(`onSuccess`, `onFailure`)
 
-Resume the user's session and opens the communication channel 
+Resume the user's session and opens the communication channel
 if the session cookie is available and it is accepted by the server.
 Further API operations can be done as soon as the `onSuccess` callback is invoked.
 
@@ -138,7 +138,7 @@ A `SESSION_NOT_STARTED_EXCEPTION` is thrown if no session is already started.
 
 
 
-### SwellRT.query
+### SwellRT.º
 
 **Syntax**: SwellRT.query(`expresion`, `onSuccess`, `onFailure`)
 
@@ -213,7 +213,7 @@ SwellRT.createUser(
         password: "_password_", // (Optional)
         email: "elvis@mydomain.net", // (Optional) an email address
         locale: "en_GB",             // (Optional) the locale
-        avatarData: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image 
+        avatarData: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image
     },
 
     // onComplete callback
@@ -256,7 +256,7 @@ SwellRT.updateUserProfile(
     {
         email: "elvis@mydomain.net", // (Optional) an email address
         locale: "en_GB",             // (Optional) the locale
-        avatarData: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image 
+        avatarData: "data:image/png;base64,iVBORw0K (...)", // (Optional) a Base64 image
     },
 
     // onComplete callback
@@ -301,7 +301,7 @@ SwellRT.getUserProfile(
 
         } else if (res.data) {
 
-           // data.avatarUrl 
+           // data.avatarUrl
            // data.email
            // data.locale
 
@@ -319,7 +319,7 @@ Gets the profile data of a list of provided users
 ```
 SwellRT.getUserProfile(
 
-    
+
     ['mike@mydomain.net', 'elvis@mydomain.net', ... ],
 
     // onComplete callback
@@ -350,7 +350,7 @@ On success, returns the user's profile data and the session token.
 
 ```
 SwellRT.login(
-    
+
     // Parameters
 
     {
@@ -371,7 +371,7 @@ SwellRT.login(
 
            // data.sessionId (the session token)
            // data.email
-           // data.locale 
+           // data.locale
 
         }
 
@@ -390,7 +390,7 @@ On success, returns the user's profile data and the session token.
 
 ```
 SwellRT.login(
-    
+
     // Parameters
 
     {
@@ -411,7 +411,7 @@ SwellRT.login(
 
            // data.sessionId (the session token)
            // data.email
-           // data.locale 
+           // data.locale
 
         }
 
@@ -428,7 +428,7 @@ and data related in the browser.
 
 ```
 SwellRT.logout(
-    
+
 
     // onComplete callback
 
@@ -446,7 +446,3 @@ SwellRT.logout(
     });
 
 ```
-
-
-
-

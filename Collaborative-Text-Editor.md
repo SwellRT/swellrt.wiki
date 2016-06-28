@@ -1,6 +1,6 @@
 
 SwellRT provides a powerful rich-text editor supporting real-time editing by
-different users (as Google Docs).
+different users.
 
 The text editor works with TextType fields from collaborative objects.
 
