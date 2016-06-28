@@ -1,12 +1,11 @@
-## Searching data models
-
-Users can query the server to look up data models following some conditions. Use the `SwellRT.query(query, onSuccess, onFailure)` method.
-The *query* parameter can be both a string or a JavaScript object standing for a MondoDB query expresion.
+Users can query the server to look up collaborative objects following some conditions. Use the `SwellRT.query(query, onSuccess, onFailure)` method.
+Users only have access -and can retrieve- those objects in which they are participating. 
+The *query* parameter can be both a string or a JavaScript object standing for a MondoDB query expression.
 
 
 ```
 
-// Get all data models accesible for the logged in user
+// Get all data models for the logged in user
 
 SwellRT.query("{}",
 
@@ -65,5 +64,3 @@ SwellRT.query(
     ]
   }, function ...);
 ```
-
-
