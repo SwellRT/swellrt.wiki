@@ -1,12 +1,10 @@
 
-# Setting up a SwellRT Web App
-
 In this page you can learn about:
 
-* [Configuring SwellRT JavaScript API client](Setting-up-a-SwellRT-Web-App.md#Configuring-SwellRT-JavaScript-API-client)
-* [Managing server connection: sessions](Setting-up-a-SwellRT-Web-App.md#Managing-server-connection-sessions)
-* [Session Lifecycle and Events](Setting-up-a-SwellRT-Web-App.md#Session-Lifecycle-and-Events)
-* [Tips using Sessions](Setting-up-a-SwellRT-Web-App.md#Tips-using-Sessions)
+* [Configuring SwellRT JavaScript API client](#Configuring-SwellRT-JavaScript-API-client)
+* [Managing server connection: sessions](#Managing-server-connection-sessions)
+* [Session Lifecycle and Events](#Session-Lifecycle-and-Events)
+* [Tips using Sessions](#Tips-using-Sessions)
 
 ## Configuring SwellRT JavaScript API client
 

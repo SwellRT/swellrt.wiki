@@ -1,154 +1,121 @@
 
-## Creating and opening Data Models
+## Creating and opening collaborative objects
 
-Data models are created with an unique Id. Pass to the `createModel()` method a callback method to get the data model.
+Collaborative objects are created with an unique Id. Pass to the `createModel()` method a callback method to get the object.
 
 ```
-    // Store the modelId to retrive the data in future sessions
-    var modelId =
+    // Store the objId to retrive the data in future sessions
+    var objId =
         SwellRT.createModel(
 
            function(model) {
 
-                // Attach the created model instance to the SwellRT object
-                // Just for demostration
-                SwellRT.model = model;
+                // keep the reference in a global var
+                obj = model;
 
                 // Add a participant to participate in the data model
-                SwellRT.model.addParticipant("myfriend@local.net");
+                obj.addParticipant("myfriend@local.net");
 
                 // Get the root map of the collaborative model
-                var root = SwellRT.model.root;
+                var root = obj.root;
 
                 // ...
             });
 
 ```
 
-The return value of `createModel()` is the data model Id It will be required later to close the model properly. The user who creates a data model is called the *author*.
+The return value of `createModel()` is the object Id. It will be required later to close the object properly.
 
-You must keep a local reference to the `model` object passed to the *success* callback method. In this documentation we keep that reference as
-a local attribute of the SwellRT global object: `SwellRT.model`.
+You must keep a local reference to the object passed in the *success* callback method.
 
 
-To open an existing data model instance you must provide the data model Id and an *onReady* callback function:
+**In this documentation we store the collaborative object's reference in the global var "obj".**
+
+
+To open an existing object you must provide its Id:
 
 ```
-        // We pass the ID as first parameter
+        // Put object Id as first parameter
 
         SwellRT.openModel("local.net/dummy+Xxn3-XupCUA",
 
            function(model) {
 
-                // Attach the opened model instance to the SwellRT object
-                // Just for demostration
-                SwellRT.model = model;
+                // keep the reference in a global var
+                obj = model;
 
                 // ...
 
             });
 ```
 
-Close the collaborative model instance using the data model Id.
+Close the collaborative object using its Id:
 
 ```
     SwellRT.closeModel("local.net/dummy+Xxn3-XupCUA");
 ```
 
 
-## Data Models and Participants
+## Collaborative objects and Users
 
-The data model object is the data container shared among participants. The creator must add new participants. Any participant can add additional ones.
+An object creator can add new users (aka participants). Any participant can add additional ones and so on.
+```
+obj.addParticipant("myfriend@local.net");
+obj.removeParticipant("myfriend@local.net");
 
 ```
-SwellRT.model.addParticipant("myfriend@local.net");
-SwellRT.model.removeParticipant("myfriend@local.net");
+
+Listeners can be added to be notified when a new participant is added or an existing one is removed.
 
 ```
-
-Of course, a listener can be added to be notified when a new participant is added or an existing one is removed.
-
-```
-SwellRT.model.registerEventHandler(SwellRT.events.PARTICIPANT_ADDED, function(address) { ... });
-SwellRT.model.registerEventHandler(SwellRT.events.PARTICIPANT_REMOVED, function(address) { ... });
-```
-
-
-## Root Map object
-
-Any data model provide by default a root Map where data structures and values will be attached.
-
-To add a new string to the root map:
-```
-var string_key1 = SwellRT.model.root.put("key1","hello world");
-```
-
-The 'put()' method returns an observable String object. To get the actual string value:
-```
-alert(string_key1.getValue());
-```
-
-To get the keys on the map as array:
-```
-alert(SwellRT.model.root.keySet());
+obj.registerEventHandler(SwellRT.events.PARTICIPANT_ADDED, function(address) { ... });
+obj.registerEventHandler(SwellRT.events.PARTICIPANT_REMOVED, function(address) { ... });
 ```
 
 
-## Listening for changes in Data Models
+## The root map
 
-Objects in the data model are observables. This allows you to register listeners to know when the object changes.
-For example, to handle changes in a string value:
+Any collaborative object provides a root map where different collaborative fields can be added.
+
+For example, to add a new string field to the root map
 ```
-string_key1.registerEventHandler(SwellRT.events.ITEM_CHANGED,
-
-                                 function(newStr, oldStr) {
-
-                                    alert("String changed:"+oldStr+"->"+newStr);
-
-                                 });
+var stringField = obj.root.put("key1","hello world");
 ```
 
-All model objects (maps, lists and strings) provides these two methods:
-
+The 'put()' method returns an collaborative field reference of String type.
+To get the actual string value:
 ```
-observableObject.registerEventHandler: function(event, handler);
-observableObject.unregisterEventHandler: function(event, handler);
-```
-The 'event' parameter is a value from the `SwellRT.events` object. 'handler' is a listener function. It is called when the event occurs.
-A list of events applying each observable type follows:
-- String: `SwellRT.events.ITEM_CHANGED`
-- Map: `SwellRT.events.ITEM_ADDED` `SwellRT.events.ITEM_CHANGED` `SwellRT.events.ITEM_REMOVED`
-- List: `SwellRT.events.ITEM_ADDED` `SwellRT.events.ITEM_REMOVED`
-
-Handler functions receive operation's changes as parameter:
-- String: two string parameters: **new value**, **old value**
-- List: array of objects: **index**, **new value**, [**old value**]
-- Map: array of objects: **key**, **new value / removed value**, [**old value**]
-
-
-
-
-Observable objects are created from the 'model' object:
-```
-var list = SwellRT.model.createList();
-var map = SwellRT.model.createMap();
-var str = SwellRT.model.createString("default value");
-var txt = SwellRT.model.createText("initial content");
+alert(stringField.getValue());
 ```
 
-They are not useful until they are attached to the model, for example, being added to the root map, or added to an already attached object:
+To get the keys on the map as an array:
 ```
-map = SwellRT.model.root.put("keymap", map); // map is attached to the root
+alert(obj.root.keySet());
+```
+
+## Collaborative fields
+
+Collaborative fields are created from the collaborative object:
+```
+var list = obj.createList();
+var map = obj.createMap();
+var str = obj.createString("default value");
+var txt = obj.createText("initial content");
+```
+
+They are not actually usable until they are attached to the object, for example, being added to the root map, or added to an already attached field:
+```
+map = obj.root.put("keymap", map); // map is attached to the root
 list = map.put("keylist",list); // list is attached to the sub map: root->map->list
-str = list.add(str); // root->map->list(0)->str
+str = list.add(str); // root->map->list[0]->str
 ```
 
-If you try to attach an object to a non already attached object an exception is thrown:
+If you try to attach a field to a non already attached field an exception is thrown:
 ```
 java.lang.IllegalArgumentException: ListType.add(): not attached to model
 ```
 
-## Basic Data Types
+## Collaborative field types
 
 ### Strings
 
@@ -163,9 +130,9 @@ str.getValue();
 
 Maps provide following methods:
 ```
-var observable_object = map.put("key",<observable object>);
-var observable_object = map.get("key");
-var keyArray = map.keySet();
+var field = map.put("key",<field>);
+var field = map.get("key");
+var keys = map.keySet();
 map.remove("key");
 ```
 
@@ -173,76 +140,116 @@ map.remove("key");
 
 Lists provide following methods:
 ```
-var observable_object = list.add(<observable object>, <index>);
-var observable_object = list.get(<index>);
+var field = list.add(<field>, <index>);
+var field = list.get(<index>);
 list.size();
 list.remove(<index>);
 ```
 
 ### Files / Attachments
 
-SwellRT supports storage of files (images, documents, etc) in collaborative data models.
+SwellRT supports storage of files (images, documents, etc) in collaborative fields.
 
-Create a new object to upload the file to the server:
+Create a new file field to upload the file to the server:
 
 ```
 // Get a HTML5 File object from an input element.
 var inputFile = document.getElementById("inputFileElementId").files[0];
 
 
-// Upload the file and get the SwellRT's file object
-SwellRT.model.createFile(inputFile, function(response) {
+// Upload the file and get the SwellRT's file field
+obj.createFile(inputFile, function(response) {
 
     if (response.error) {
         // The file couldn't be uploaded
     } else {
-        // Get the reference to the SwellRT File object
-        var swellFile = response;
+        // Get the reference to the SwellRT file
+        file = response;
 
-        // Now the file can be attached to the model
-        SwellRT.model.root.put("myFile", swellFile);
+        // Now the file can be attached to the object
+        obj.root.put("key-file", file);
 
         // Get the URL to download the file
-        swellFile.getUrl();
+        file.getUrl();
     }
 
 });
 ```
 
-To change an existing file already attached in the data model is preferable to
-overwrite that existing one value with a new file object:
+To change an existing file already attached in the object is preferable to
+overwrite that existing value with a new file field:
 
 
 ```
-var currentSwellFile = SwellRT.model.root.get("myFile");
+var file = object.root.get("key-file");
 
-SwellRT.model.createFile(inputFile, function(response) {
+obj.createFile(inputFile, function(response) {
 
     if (response.error) {
         // The file couldn't be uploaded
     } else {
-        // Get the reference to the SwellRT File object
-        var newSwellFile = response;
+        // Get the reference to the SwellRT File field
+        newFile = response;
 
-        // Overwrite the current value with the new file object
-        currentSwellFile.setValue(newSwellFile);
+        // Overwrite the current value with the new file
+        // file is attached
+        // newFile is not attached
+        file.setValue(newFile);
 
         // Get the URL to the new file
-        currentSwellFile.getUrl();
+        file.getUrl();
     }
 
 });
 ```
 
-### Text Documents
+### Rich Text Fields
 
-(See Text Editor section)
+See [[Collaborative Text Editor]]
 
 
-### Checking object's data type
+## Listening object changes
+
+Fields in the collaborative object are observables. This allows you to register listeners to know when values changes.
+For example, to handle changes in a string field:
+```
+stringField.registerEventHandler(SwellRT.events.ITEM_CHANGED,
+
+                                 function(newStr, oldStr) {
+
+                                    alert("String changed:"+oldStr+"->"+newStr);
+
+                                 });
+```
+
+All object fields (maps, lists and strings) provides these two methods:
+
+```
+<field>.registerEventHandler: function(<event>, <handler>);
+<field>.unregisterEventHandler: function(<event>, <handler>);
+```
+The 'event' parameter is a value from the `SwellRT.events` object. '<handler>' is a listener function called when the event occurs.
+
+A list of events applying each field type follows:
+- String: `SwellRT.events.ITEM_CHANGED`
+- Map: `SwellRT.events.ITEM_ADDED` `SwellRT.events.ITEM_CHANGED` `SwellRT.events.ITEM_REMOVED`
+- List: `SwellRT.events.ITEM_ADDED` `SwellRT.events.ITEM_REMOVED`
+
+
+Handler functions receive operation's changes as parameter:
+- String: two string parameters: **new value**, **old value**
+- List: array of objects: **index**, **new value**, [**old value**]
+- Map: array of objects: **key**, **new value / removed value**, [**old value**]
+
+
+
+
+
+
+## Checking object's data type
 
 Use the method *type()* to check object's type.
 
 ```
-SwellRT.model.root.type() == SwellRT.type.MAP;
+obj.root.type() == SwellRT.type.MAP;
 ```

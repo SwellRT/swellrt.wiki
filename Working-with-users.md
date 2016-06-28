@@ -1,10 +1,10 @@
-# Working with users
 
-SwellRT sessions are user's connections with the server both named or anonymous.
+
+SwellRT sessions are user connections with the server both named or anonymous.
 
 In the first case you will be able to perform the following actions:
 
-### Creating new Users
+## Creating new Users
 
 Use the `createUser()` method to create new accounts in a SwellRT server.
 
