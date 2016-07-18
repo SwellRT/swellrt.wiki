@@ -14,6 +14,8 @@ Add the a script tag in your web page
 <script type="text/javascript" src="http://<swellrt-server-host>:<swellrt-server-port>/swellrt.js"></script>
 ```
 
+The server runs by default at `http://localhost:9898`.
+
 In order to know when SwellRT is ready to use, you can register function callbacks:
 
 ```
