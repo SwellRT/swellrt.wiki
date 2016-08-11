@@ -7,7 +7,7 @@ Text documents and editor support by default styles for text and paragraphs but 
 * [Editor Web Component](#editor-web-component)
 * [Annotations](#annotations)
 * [Predefined Annotations: links and text style](#predefined-annotations)
-* [Widgets](widgets)
+* [Widgets](#widgets)
 
 ## Introduction
 
