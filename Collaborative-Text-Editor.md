@@ -3,11 +3,11 @@ SwellRT provides a powerful editor Web component supporting real time collaborat
 
 Text documents and editor support by default styles for text and paragraphs but also customization using widgets (images, tables...) annotations (links, comments...) and CSS.
 
-* [Introduction](#Introduction)
-* [Editor Web Component](#Editor-Web-Component)
-* [Annotations](#Annotations)
-* [Predefined Annotations](#Predefined-Annotations)
-* [Widgets](#Widgets)
+* [Introduction](#introduction)
+* [Editor Web Component](#editor-web-component)
+* [Annotations](#annotations)
+* [Predefined Annotations: links and text style](#predefined-annotations)
+* [Widgets](widgets)
 
 ## Introduction
 
@@ -375,7 +375,7 @@ editor.onSelectionChanged(
 
 ## Widgets
 
-Widgets are special content embedded in a document. It enables to to have complex interactions within a rendered document, like tables, images...
+Widgets are special content embedded in a document. It enables to have complex interactions within a rendered document, like tables, images...
 
 Apps can define custom widgets and to control then within the editor. When a widget is inserted in a document, this only stores the type and state of the widget. The state can be changed by any participant of the document. The widget is rendered in the editor according to its handler.
 
