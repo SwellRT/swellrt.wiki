@@ -214,7 +214,7 @@ The listener receives a "Range" object that provides the following information:
 - range.annotations : map of annotation keys/values in the current position.
 - range.start : the start position of the selected text
 - range.end : the end position of the selected text
-- range.getText() : returns the text in the selection, empty if it a caret position
+- range.text : the text in the selection, empty if it a caret position
 
 
 if there is not a selection -just a caret position- "range.start" is equals to "range.end"
@@ -228,9 +228,10 @@ An annotation object provides following information:
 - annotation.key : the annotation key
 - annotation.start : the start position of the annotated text
 - annotation.end : the end position of the annotated text
-- annotation.getValue() : gets the value of the annotation
-- annotation.setValue(String: value) : sets the value of the annotation
-- annotation.getText() : returns the text wrapped by the annotation
+- annotation.value : the value of the annotation
+- annotation.text : returns the text wrapped by the annotation
+- annotation.id : the DOM element id attribute, Only in supported annotations (i.e. paragraph/header annotation)
+- annotation.element : the DOM element. Only in supported annotations (i.e. paragraph/header annotation)
 
 To unannotate the text, set a "null" value.
 
@@ -309,6 +310,29 @@ paragraph/header | h1 ... h5
 paragraph/listStyleType | unordered, decimal
 paragraph/textAlign | left, center, right
 
+### Headings
+
+Text headers provided by the "paragrap/header" annotation support handlers for mutations and events. Register a handler for this annotation as usual:
+
+```
+var  annotations = {
+
+  "paragraph/header" : {
+
+    onEvent: function(range, event) {
+      console.log("Header annotation event received!");
+    },
+
+    onChange: function(range) {
+      console.log("Header annotation content changed");      
+    }
+
+  }
+
+}
+```
+
+Header annotations are rendered with a id attribute, allowing to scroll to the header. By now, this id is not consistent across different browser instances, so don't use it as part of a URL.
 
 ### Example: implementing a text style toolbar
 
