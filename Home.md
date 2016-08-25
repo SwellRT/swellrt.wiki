@@ -12,7 +12,7 @@ SwellRT provides also **out-of-the-box collaborative rich-text editing** for Web
 
 ## Live Demo
 
-A full featured example of SwellRT app can be check out in the [SwellRT Pad App](http://swellrt.org/pad).
+A full featured example of SwellRT app can be check out in the [SwellRT Pad App](http://p2pvalue.github.io/swellrt/pad/).
 
 Source code is available in [GitHub](https://github.com/P2Pvalue/swellrt-pad)
 
