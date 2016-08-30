@@ -1,5 +1,5 @@
 
-**API calls**
+**General API**
 
 - [startSession](#swellrtstartsession)
 - [stopSession](#swellrtstopsession)
@@ -23,9 +23,61 @@ It is still not complete but it is shown here for review purposes.
 - [login](#login)
 - [resume](#resume)
 - [logout](#logout)
+- [open](#open)
+- [close](#close)
+
+**Editor API**
+
+*Create / Update annotations*
+
+- setAnnotation(String key, String value):Annotation
+- setAnnotationInRange(Range range, String key, String value):Annotation
+
+*Query annotations*
+
+getAnnotationSet():Array<Annotation>
+getAnnotationInRange():Annotation
+
+*Query selection or caret*
+
+getSelection():Range
+
+*Remove annotations*
+
+clearAnnotation(String prefixOrKey)
+clearAnnotationsInRange(Range range, prefixOrKey)
+
+
+*Text operations*
+
+setText(Range range, String text):Range
+getText(Range range): String
+deleteText(rRange range): void
 
 
 
+*Annotation Controller object*
+```
+"<annotation key>" : {
+
+    styleClass: <String>,
+    style: <Object>,   
+    onEvent: function(range, event) { ... },
+    onChange: function(range) { ... }
+
+}
+```
+
+ *Annotation Types*
+
+ 	- style/* (not support for controllers)
+ 	- paragraph/* (not support for controllers)
+ 	- paragraph/header
+ 	- link 	
+ 	- Custom annotations, require to register custom controllers
+
+
+## General API
 
 
 ### SwellRT.startSession
@@ -389,15 +441,7 @@ Resume a session already started if the server still keep it.
 On success, returns the user's profile data and the session token.
 
 ```
-SwellRT.login(
-
-    // Parameters
-
-    {
-        id : "elvis@swellrt.org",
-        password : "the-password"
-    },
-
+SwellRT.resume(
 
     // onComplete callback
 
@@ -423,8 +467,8 @@ SwellRT.login(
 
 **SwellRT.logout**(`onComplete`)
 
-Closes the user session with the server and cleans up all the connections
-and data related in the browser.
+Closes the user session with the server and cleans up all the associated connections
+and data. It also cleans up all editors.
 
 ```
 SwellRT.logout(
@@ -446,3 +490,56 @@ SwellRT.logout(
     });
 
 ```
+
+### open
+
+**SwellRT.open**(`options`,`onComplete`)
+
+Opens or create a collaborative object. For the options object, set the "id" field to open an existing object.
+Otherwise a object will be created.
+
+This function opens a Websocket channel with the server.
+
+```
+SwellRT.open(
+    {
+      // Don't set id to create a new object
+      id : "local.net/s+nFGvgdYeJbA"
+    },
+    function(co) {
+
+      if (co == null) {
+        // Error
+      } else if (co.error)  {
+        // Error
+      }
+
+      // Success
+
+      });
+```
+
+### close
+
+**SwellRT.close**(`objectRef`,`onComplete`)
+
+Closes the collaborative object releasing connection with server and local resources.
+Clean up editors showing any object text field.
+
+`objectRef` can be set with:
+
+- the collaborative object
+- the collaborative object's id
+- any object with an "id" field
+
+This method doesn't require asynchronous callback.
+
+```
+SwellRT.close(
+    {
+      id : "local.net/s+nFGvgdYeJbA"
+    })
+```
+
+
+## Editor API

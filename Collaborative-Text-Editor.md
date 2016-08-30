@@ -125,6 +125,8 @@ var annotations = {
 Each annotation definition has a key and a handler object. A general example a simple *comment* annotation handler definition follows. It will be used along this documentation.
 The meaning of each part of a handler are discussed in the following sections.
 
+A reference to the Editor instance can be get inside a handler with the expression `this.editor`.
+
 ```
 var annotations = {
 
@@ -139,10 +141,10 @@ var annotations = {
         onEvent: function(range, event) {
 
           if (event.type == "click") {
-            var annotation = editor.getAnnotation(range, "comment");
+            var annotation = this.editor.getAnnotationInRange(range, "comment");
             var comment = prompt("Comment: ", annotation.getValue());
             if (url != null)
-               annotation.setValue(comment);			
+               this.editor.setAnnotationInRange(range, "comment", comment);
           }
 
         },
@@ -199,10 +201,10 @@ editor.onSelectionChanged(function(range) {
 
     if (range.anntations.comment != null) {
 
-      var annotation = editor.getAnnotation(range, "comment");
-      var comment = prompt("Comment: ", annotation.getValue());
+      var annotation = editor.getAnnotationInRange(range, "comment");
+      var comment = prompt("Comment: ", annotation.value);
       if (url != null)
-         annotation.setValue(comment);			
+          editor.setAnnotationInRange(range, comment);			
     }
 
 });
@@ -215,6 +217,7 @@ The listener receives a "Range" object that provides the following information:
 - range.start : the start position of the selected text
 - range.end : the end position of the selected text
 - range.text : the text in the selection, empty if it a caret position
+- range.node : the closest DOM node to the range
 
 
 if there is not a selection -just a caret position- "range.start" is equals to "range.end"
@@ -222,18 +225,19 @@ if there is not a selection -just a caret position- "range.start" is equals to "
 
 ### Update annotated text: Annotation objects
 
-The annotation's value can be updated using an "Annotation" object. They can be obtained from a "Range" object using the method `getAnnotation(Range: range; String: key)`.
-An annotation object provides following information:
+Use `setAnnotation(String key, String value):Annotation` or `setAnnotationInRange(Range range; String key; String value):Annotation`;`
+
+The annotation object provides following information:
 
 - annotation.key : the annotation key
 - annotation.start : the start position of the annotated text
 - annotation.end : the end position of the annotated text
 - annotation.value : the value of the annotation
 - annotation.text : returns the text wrapped by the annotation
-- annotation.id : the DOM element id attribute, Only in supported annotations (i.e. paragraph/header annotation)
-- annotation.element : the DOM element. Only in supported annotations (i.e. paragraph/header annotation)
+- annotation.id : the DOM element id attribute
+- annotation.element : the DOM element
 
-To unannotate the text, set a "null" value.
+
 
 
 ### Capture Events for annotated text
@@ -252,11 +256,8 @@ The editor method `getAnnotationSet(String: key)` returns an array of Annotation
 
 Text can be unannotated with the following editor methods:
 
-- `clearAnnotation(Range: range; String key)` clear annotation in the range
-- `clearAnnotation(Range: range)` clear all annotatios in the range
-- `clearAnnotatio(String key)` clear annotation in the current selection
-
-Also, a text can be unannotated setting a "null" value.
+- `clearAnnotatio(String keyOrPrefix)` clear annotation in the current selection
+- `clearAnnotationInRange(Range: range; String key)` clear the annotation in the range
 
 ## Predefined Annotations
 
