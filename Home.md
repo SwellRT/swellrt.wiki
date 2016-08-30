@@ -1,7 +1,6 @@
 
-![](https://raw.githubusercontent.com/P2Pvalue/swellrt/gh-pages/images/logo-03-150.png)
+![](http://php-carbonero.rhcloud.com/swellrt/wp-content/uploads/sites/3/2016/08/Logo-SwellRT-tamanÌos-13.png)
 
-# SwellRT
 
 SwellRT is a **real-time storage platform**. The project includes a server runtime and a JavaScript API client for Web applications.
 
@@ -13,7 +12,7 @@ SwellRT provides also **out-of-the-box collaborative rich-text editing** for Web
 
 ## Live Demo
 
-A full featured example of SwellRT app can be check out in the [SwellRT Pad App](http://swellrt.org/pad).
+A full featured example of SwellRT app can be check out in the [SwellRT Pad App](http://p2pvalue.github.io/swellrt/pad/).
 
 Source code is available in [GitHub](https://github.com/P2Pvalue/swellrt-pad)
 

@@ -60,7 +60,7 @@ a new editor can be instanced using the SwellRT object:
 
 The editor must be instanced after the SwellRT client is ready and the page's DOM is totally built.
 
-The arguments "<widgets>" and "<annotations>" allow to register custom handlers for widgets and annotations. See further information later on this document.
+The arguments `<widgets>` and `<annotations>` allow to register custom handlers for widgets and annotations. See further information later on this document.
 
 
 ### Editor life cycle
