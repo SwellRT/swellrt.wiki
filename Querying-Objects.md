@@ -50,7 +50,7 @@ To use a [MongoDB projection](http://docs.mongodb.org/manual/tutorial/project-fi
 ```
 SwellRT.query(
   { _query : <the query object>,
-    _projecion: <the projection object>
+    _projection: <the projection object>
   }, function ...);
 ```
 

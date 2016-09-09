@@ -190,7 +190,7 @@ A `SESSION_NOT_STARTED_EXCEPTION` is thrown if no session is already started.
 
 
 
-### SwellRT.º
+### SwellRT.query
 
 **Syntax**: SwellRT.query(`expresion`, `onSuccess`, `onFailure`)
 
