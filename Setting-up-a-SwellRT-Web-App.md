@@ -26,66 +26,142 @@ SwellRT.ready(function() {
   });
 ```
 
-## Managing server connection: Sessions
 
-SwellRT is a real-time platform, so it requires a "live" connection with the server to push and pull changes transparently.
+## Sessions
 
-Any work with SwellRT must be performed within a session.
+SwellRT objects are always handled in the context of user sessions. To create new users please read the "Working with users" page.
+
+*It is a best practise to map SwellRT users with the app's users. However there is no restrictions to use the same SwellRT user for different app's users.*
+
+A work flow diagram of a SwellRT app follows:
 
 ![](https://github.com/P2Pvalue/swellrt/wiki/session-flow.png)
 
-A session is started invoking the `SwellRT.startSession` method:
-
-```
-  SwellRT.startSession("http://demo.swellrt.org", <user_name>, <user_password>",
-
-      function(sessionInfo) {
-
-        // Success Callback
-
-      }, function(error) {
-
-        // Failure Callback
-
-      });
-};
+A session is started with the `login()` method passing the user's credentials as parameters:
 
 ```
 
-A session requires the name of the SwellRT server to connect, and the credentials of a user.
+    SwellRT.login(
 
-Sessions are closed using the `stopSession()` method.
+    // Parameters
+
+    {
+        id : "john@local.net",
+        password : s8sjf72z!3"
+    },
+
+
+    // onComplete callback
+
+    function(response) {
+
+        if (response.error) {
+
+            // ERROR
+
+        } else if (response.data) {
+
+           // OK
+           // response.data => user profile data
+        }
+
+    });
 
 ```
- SwellRT.stopSession();
+
+The response will return     user's profile info.
+
+
+Sessions are closed using the `logout()` method. Call it to close the current opened session.
+
+
 ```
+    SwellRT.logout(
+
+        function(res) {
+
+            if (res.error) {
+
+                // ERROR
+
+            } else if (res.data) {
+
+                // OK
+            }
+
+        });
+```
+
+Also it can be used to close one specific user session:
+
+    SwellRT.logout(
+        {
+            id: "john@local.net"
+        },
+
+        function(res) {
+
+            if (res.error) {
+
+                // ERROR
+
+            } else if (res.data) {
+
+                // OK
+            }
+
+        });
+
+
 
 #### Anonymous Sessions
 
-To start an anonymous sessions use the user **SwellRT.user.ANONYMOUS** and empty password. The session will be valid during the browser session.
+To start an anonymous sessions use the user *SwellRT.user.ANONYMOUS* and no password. The session will be only valid during the browser session.
+
 
 ```
-  SwellRT.startSession("http://demo.swellrt.org", SwellRT.user.ANONYMOUS, "", ...
+    SwellRT.login(
+
+    // Parameters
+
+    {
+        id : SwellRT.user.ANONYMOUS
+    },
+
+    function(res) {
+        ...
+    });
 
 ```
+
 
 #### Resuming Sessions
 
-If a previous session exists in the Web Browser, apps can try to resume it using following method:
+If a previous session exists in the browser, apps can try to resume it using following method:
 
 ```
-SwellRT.resumeSession(
+SwellRT.resume(
 
-  function(sessionInfo) {
+    // onComplete callback
 
-  // Success Callback
+    function(response) {
 
-}, function(error) {
+        if (response.error) {
 
-  // Failure Callback
+            // ERROR
 
-});
+        } else if (response.data) {
+
+           // OK
+           // response.data => user profile data
+        }
+
+    });
+
 ```
+
+SwellRT supports different sessions in each browser tab. Sessions not explicitly closed (see `logout()` method) can be resumed from any new tab.
+To resume a specific session, pass the user's id as first argument of the `resume()` method.
 
 
 ## Session Lifecycle and Events

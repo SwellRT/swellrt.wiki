@@ -1,5 +1,29 @@
 
-**General API**
+**JavaScript API**
+
+
+- [createUser](#createuser)
+- [updateUserProfile](#updateuserprofile)
+- [getUserProfile](#getuserprofile)
+
+- [login](#login)
+- [resume](#resume)
+- [logout](#logout)
+
+- [open](#open)
+- [close](#close)
+- [query](#query)
+
+- [recoverPassword](#recoverpassword)
+- [setPassword](#setpassword)
+
+**Text Editor Component**
+
+- [Overview](#12)
+
+**Depecrated API methods**
+
+These methods are deprecated and they will be removed from the JS client eventually.
 
 - [startSession](#swellrtstartsession)
 - [stopSession](#swellrtstopsession)
@@ -7,247 +31,10 @@
 - [openModel](#swellrtopenmodel)
 - [createModel](#swellrtcreatemodel)
 - [closeModel](#swellrtclosemodel)
-- [query](#swellrtquery)
-- [recoverPassword](#swellrtrecoverpassword)
-- [setPassword](#swellrtsetpassword)
 
 
-**New API calls**
 
-We are introducing new API with improved syntax and features.
-It is still not complete but it is shown here for review purposes.
-
-- [createUser](#createuser)
-- [updateUserProfile](#updateuserprofile)
-- [getUserProfile](#getuserprofile)
-- [login](#login)
-- [resume](#resume)
-- [logout](#logout)
-- [open](#open)
-- [close](#close)
-
-**Editor API**
-
-*Create / Update annotations*
-
-- setAnnotation(String key, String value):Annotation
-- setAnnotationInRange(Range range, String key, String value):Annotation
-
-*Query annotations*
-
-getAnnotationSet():Array<Annotation>
-getAnnotationInRange():Annotation
-
-*Query selection or caret*
-
-getSelection():Range
-
-*Remove annotations*
-
-clearAnnotation(String prefixOrKey)
-clearAnnotationsInRange(Range range, prefixOrKey)
-
-
-*Text operations*
-
-setText(Range range, String text):Range
-getText(Range range): String
-deleteText(rRange range): void
-
-
-
-*Annotation Controller object*
-```
-"<annotation key>" : {
-
-    styleClass: <String>,
-    style: <Object>,   
-    onEvent: function(range, event) { ... },
-    onChange: function(range) { ... }
-
-}
-```
-
- *Annotation Types*
-
- 	- style/* (not support for controllers)
- 	- paragraph/* (not support for controllers)
- 	- paragraph/header
- 	- link 	
- 	- Custom annotations, require to register custom controllers
-
-
-## General API
-
-
-### SwellRT.startSession
-
-**Syntax**: SwellRT.startSession(`serverUrl`, `user`, `password`, `onSuccess`, `onFailure`)
-
-Starts a new session in the server and opens the communication channel.
-Anonymous sessions can be started using as user the constant `SwellRT.user.ANONYMOUS` and an empty password.
-Further API operations can be done as soon as the `onSuccess` callback is invoked.
-
-
-| Parameter   | Description |
-| :---------- | :---------- |
-| `serverUrl` | URL to the server including protocol (http or https) and port. Example: *http://demo.swellrt.org*. |
-| `user`      | User name with syntax *name[@domain]*. If domain is not specified, the server's SwellRT domain will be used. |
-| `password`  | User password. |
-| `onSuccess` | `function(session:Object)` callback function receiving the session info. |
-| `onFailure` | `function(e:String)`callback function receiving the error code: `ACCESS_FORBIDDEN_EXCEPTION`, `SERVICE_EXCEPTION`   |
-
-If the request can't be sent to the server a `REQUEST_EXCEPTION` is thrown.
-
-
-
-
-### SwellRT.stopSession
-
-**Syntax**: SwellRT.stopSession()
-
-Stops the current user session closing the communications channel and disposing all uncommited data.
-If there is no session already started a `SESSION_NOT_STARTED_EXCEPTION` is thrown.
-
-
-
-### SwellRT.resumeSession
-
-**Syntax**: SwellRT.resumeSession(`onSuccess`, `onFailure`)
-
-Resume the user's session and opens the communication channel
-if the session cookie is available and it is accepted by the server.
-Further API operations can be done as soon as the `onSuccess` callback is invoked.
-
-
-| Parameter   | Description |
-| :---------- | :---------- |
-| `onSuccess` | `function(session:Object)` callback function receiving the session info. |
-| `onFailure` | `function(e:String)`callback function receiving the error code: `ACCESS_FORBIDDEN_EXCEPTION`, `SERVICE_EXCEPTION`   |
-
-If the request can't be sent to the server a `REQUEST_EXCEPTION` is thrown.
-
-
-
-
-### SwellRT.openModel
-
-**Syntax**: SwellRT.openModel(`dataModelId`, `onReady`)
-
-Open or create a collaborative data model.
-
-
-| Parameter   | Description |
-| :---------- | :---------- |
-| `dataModelId` | Id of a collaborative data model. It it doesn't exist it will be created. |
-| `onReady` | `function(dataModel:Object)` callback function receiving the collaborative data model object |
-
-A `INVALID_ID_EXCEPTION` is thrown if data model id has a wrong syntax.
-
-A `NETWORK_EXCEPTION` is thrown if server connection is not available.
-
-A `SESSION_NOT_STARTED_EXCEPTION` is thrown if no session is already started.
-
-If the operation is refused by the server an exception will be notified as a `SwellRT.events.FATAL_EXCEPTION`. In this case, clients must discard the collaborative data model.
-
-
-
-
-
-### SwellRT.createModel
-
-**Syntax**: SwellRT.createModel(`onReady`)
-
-Create a new collaborative data model.
-
-| Parameter   | Description |
-| :---------- | :---------- |
-| `onReady` | `function(dataModel:Object)` callback function receiving the collaborative data model object |
-
-
-A `NETWORK_EXCEPTION` is thrown if server connection is not available.
-
-A `SESSION_NOT_STARTED_EXCEPTION` is thrown if no session is already started.
-
-If the operation is refused by the server an exception will be notified as a `SwellRT.events.FATAL_EXCEPTION`. In this case, clients must discard the collaborative data model.
-
-
-
-
-### SwellRT.closeModel
-
-**Syntax**: SwellRT.closeModel(`dataModelId`)
-
-Close a collaborative data model. Any further operation in the collaborative data model won't be notified to the server. Consider to dispose all references to the collaborative data model.
-
-| Parameter   | Description |
-| :---------- | :---------- |
-| `dataModelId` | Id of a collaborative data model. |
-
-An `INVALID_ID_EXCEPTION` is thrown if data model id has a wrong syntax, doesn't exist or it is not opened.
-
-A `SESSION_NOT_STARTED_EXCEPTION` is thrown if no session is already started.
-
-
-
-### SwellRT.query
-
-**Syntax**: SwellRT.query(`expresion`, `onSuccess`, `onFailure`)
-
-Query the server for collaborative data models. It only will look up for data models with granted access for the current logged in user.
-
-
-
-| Parameter   | Description |
-| :---------- | :---------- |
-| `expresion` | A mongoDB search query, as JSON object or JavaScript object |
-| `onSuccess` | `function(result:Object)` callback function receiving the JSON result object. |
-| `onFailure` | `function(e:String)`callback function receiving the error code: `SERVICE_EXCEPTION`   |
-
-
-A `SESSION_NOT_STARTED_EXCEPTION` is thrown if no session is already started.
-
-A `REQUEST_EXCEPTION` is thrown if the request can't be sent to the server
-
-### SwellRT.recoverPassword
-
-**Syntax**: SwellRT.recoverPassword(`userEmail`, `recoverUrl`,  `onSuccess`, `onFailure`)
-
-Send an email to the user with email `userEmail` with a custom link created from `recoverUrl` to reestablish her password.
-
-| Parameter    | Description                                                                                                                                                                                               |
-| :----------  | :----------                                                                                                                                                                                               |
-| `userEmail`  | Email address of the user that wants to recover her password. It sould be registered in her profile.                                                                                                      |
-| `recoverUrl` | the URL to reestablish the password. It should have the following syntax: `*$token*$user-id*`. Server will replace `$token` and `$user-id` by actual token and user-id before sharing it with `userEmail` |
-| `onSuccess`  | `function(result:Object)` callback function receiving the JSON result object.                                                                                                                             |
-| `onFailure`  | `function(e:String)`callback function receiving the error code: `SERVICE_EXCEPTION`                                                                                                                       |
-
-### SwellRT.setPassword
-
-Changes the password if the user knows previous password or has a recovery token from recoverPassword method.
-
-**Syntax**: SwellRT.setPassword(`user`, `token`, `newPassword`,  `onSuccess`, `onFailure`)
-**Syntax**: SwellRT.setPassword(`user`, `oldPassword`, `newPassword`,  `onSuccess`, `onFailure`)
-
-| Parameter     | Description                                                                                                  |
-| :----------   | :----------                                                                                                  |
-| `user`        | User name with syntax *name[@domain]*. If domain is not specified, the server's SwellRT domain will be used. |
-| `token`       | Recovery token obtaineed by `SwellRT.recoverPassword` method                                                 |
-| `oldPassword` | Users current password to authorize the password change                                                      |
-| `onSuccess`   | `function(result:Object)` callback function receiving the JSON result object.                                |
-| `onFailure`   | `function(e:String)`callback function receiving the error code: `SERVICE_EXCEPTION`                          |
-
-
-
-
-
-
-
-
-**New API calls**
-
-
-
+## JavaScript API
 
 ### createUser
 
@@ -437,7 +224,7 @@ SwellRT.login(
 
 **SwellRT.resume**(`onComplete`)
 
-Resume a session already started if the server still keep it.
+Resume the last opened session in the browser if it is alive active in the server. 
 On success, returns the user's profile data and the session token.
 
 ```
@@ -463,6 +250,36 @@ SwellRT.resume(
 
 ```
 
+Resume an existing session in the browser if it is still alive in the server. 
+On success, returns the user's profile data and the session token.
+
+```
+SwellRT.resume(
+
+    {
+        id : "user@local.net"
+    },
+
+
+    function(res) {
+
+        if (res.error) {
+
+            console.log(error);
+
+        } else if (res.data) {
+
+           // data.sessionId (the session token)
+           // data.email
+           // data.locale
+
+        }
+
+    });
+
+```
+
+
 ### logout
 
 **SwellRT.logout**(`onComplete`)
@@ -475,6 +292,31 @@ SwellRT.logout(
 
 
     // onComplete callback
+
+    function(res) {
+
+        if (res.error) {
+
+            console.log(error);
+
+        } else if (res.data.status == "SESSION_CLOSED") {
+
+           // the server has closed the session
+        }
+
+    });
+
+```
+
+This method can be used to log out a specific user session also destroying it in the server.
+
+ 
+```
+SwellRT.logout(
+
+    {
+        id : "user@local.net"
+    },
 
     function(res) {
 
@@ -521,7 +363,7 @@ SwellRT.open(
 
 ### close
 
-**SwellRT.close**(`objectRef`,`onComplete`)
+**SwellRT.close**(`objectRef`)
 
 Closes the collaborative object releasing connection with server and local resources.
 Clean up editors showing any object text field.
@@ -542,4 +384,256 @@ SwellRT.close(
 ```
 
 
-## Editor API
+### query
+
+**SwellRT.query**(`expresion`, `onSuccess`, `onFailure`)
+
+Query the server for collaborative objects. Only objects that can be accessed by the current logged in user will be returned.
+This methods query the underlying mongoDB static store of objects. Returned JS objects are not "live" objects. 
+
+```
+SwellRT.query(
+
+    {
+ 
+        _query : { ... },   // query object
+
+        _projection: { ... }, // projection object
+
+        _aggregate: [ ... ] // // aggregation expressions
+
+    }, 
+
+    function (response)  {
+
+    },
+
+    function (error)  {
+
+    }
+
+);
+```
+
+The `response` object has the following syntax:
+
+```
+{
+    "result":[  // array of objects
+
+         { 
+               // first object's JSON 
+         },
+
+         { 
+               // second object's JSON 
+          }
+    ]
+}
+
+```
+
+Exceptions: `SESSION_NOT_STARTED_EXCEPTION`, `REQUEST_EXCEPTION`
+
+
+
+### recoverPassword
+
+**SwellRT.recoverPassword**(`userEmail`, `recoverUrl`,  `onSuccess`, `onFailure`)
+
+Send an email to the user with email `userEmail` with a custom link created from `recoverUrl` to reestablish her password.
+
+| Parameter     | Description                                                                                                  |
+| :----------   | :----------                                                                                                  |
+| `userEmail`  | Email address of the user that wants to recover her password. It sould be registered in her profile.          |
+| `recoverUrl` | the URL to reestablish the password. It should have the following syntax: `*$token*$user-id*`. Server will replace `$token` and `$user-id` by actual token and user-id before sharing it with `userEmail` |
+| `onSuccess`  | `function(result:Object)` callback function receiving the JSON result object.                                 |
+| `onFailure`  | `function(e:String)`callback function receiving the error code: `SERVICE_EXCEPTION`                           |
+
+
+### setPassword
+
+**SwellRT.setPassword**(`user`, `token`, `newPassword`,  `onSuccess`, `onFailure`)
+
+**SwellRT.setPassword**(`user`, `oldPassword`, `newPassword`,  `onSuccess`, `onFailure`)
+
+Changes the password if the user knows previous password or has a recovery token from recoverPassword method.
+
+
+| Parameter     | Description                                                                                                  |
+| :----------   | :----------                                                                                                  |
+| `user`        | User name with syntax *name[@domain]*. If domain is not specified, the server's SwellRT domain will be used. |
+| `token`       | Recovery token obtaineed by `SwellRT.recoverPassword` method                                                 |
+| `oldPassword` | Users current password to authorize the password change                                                      |
+| `onSuccess`   | `function(result:Object)` callback function receiving the JSON result object.                                |
+| `onFailure`   | `function(e:String)`callback function receiving the error code: `SERVICE_EXCEPTION`                          |
+
+
+
+## Text Editor Component 
+
+*Create / Update annotations*
+
+- `setAnnotation(String key, String value):Annotation`
+- `setAnnotationInRange(Range range, String key, String value):Annotation`
+
+*Query annotations*
+
+- `getAnnotationSet():Array<Annotation>`
+- `getAnnotationInRange():Annotation`
+
+*Query selection or caret*
+
+- `getSelection():Range`
+
+*Remove annotations*
+
+- `clearAnnotation(String prefixOrKey)`
+- `clearAnnotationsInRange(Range range, prefixOrKey)`
+
+
+*Text operations*
+
+- `setText(Range range, String text):Range`
+- `getText(Range range): String`
+- `deleteText(rRange range): void`
+
+
+
+*Annotation Controller object*
+```
+"<annotation key>" : {
+
+    styleClass: <String>,
+    style: <Object>,
+    onEvent: function(range, event) { ... },
+    onChange: function(range) { ... }
+
+}
+```
+
+ *Annotation Types*
+
+- style/* (not support for controllers)
+- paragraph/* (not support for controllers)
+- paragraph/header
+- link
+- Custom annotations, require to register custom controllers
+
+
+## Depecrated API methods
+
+
+### SwellRT.startSession
+
+**Syntax**: SwellRT.startSession(`serverUrl`, `user`, `password`, `onSuccess`, `onFailure`)
+
+Starts a new session in the server and opens the communication channel.
+Anonymous sessions can be started using as user the constant `SwellRT.user.ANONYMOUS` and an empty password.
+Further API operations can be done as soon as the `onSuccess` callback is invoked.
+
+
+| Parameter   | Description |
+| :---------- | :---------- |
+| `serverUrl` | URL to the server including protocol (http or https) and port. Example: *http://demo.swellrt.org*. |
+| `user`      | User name with syntax *name[@domain]*. If domain is not specified, the server's SwellRT domain will be used. |
+| `password`  | User password. |
+| `onSuccess` | `function(session:Object)` callback function receiving the session info. |
+| `onFailure` | `function(e:String)`callback function receiving the error code: `ACCESS_FORBIDDEN_EXCEPTION`, `SERVICE_EXCEPTION`   |
+
+If the request can't be sent to the server a `REQUEST_EXCEPTION` is thrown.
+
+
+
+
+### SwellRT.stopSession
+
+**Syntax**: SwellRT.stopSession()
+
+Stops the current user session closing the communications channel and disposing all uncommited data.
+If there is no session already started a `SESSION_NOT_STARTED_EXCEPTION` is thrown.
+
+
+
+### SwellRT.resumeSession
+
+**Syntax**: SwellRT.resumeSession(`onSuccess`, `onFailure`)
+
+Resume the user's session and opens the communication channel
+if the session cookie is available and it is accepted by the server.
+Further API operations can be done as soon as the `onSuccess` callback is invoked.
+
+
+| Parameter   | Description |
+| :---------- | :---------- |
+| `onSuccess` | `function(session:Object)` callback function receiving the session info. |
+| `onFailure` | `function(e:String)`callback function receiving the error code: `ACCESS_FORBIDDEN_EXCEPTION`, `SERVICE_EXCEPTION`   |
+
+If the request can't be sent to the server a `REQUEST_EXCEPTION` is thrown.
+
+
+
+
+### SwellRT.openModel
+
+**Syntax**: SwellRT.openModel(`dataModelId`, `onReady`)
+
+Open or create a collaborative data model.
+
+
+| Parameter   | Description |
+| :---------- | :---------- |
+| `dataModelId` | Id of a collaborative data model. It it doesn't exist it will be created. |
+| `onReady` | `function(dataModel:Object)` callback function receiving the collaborative data model object |
+
+A `INVALID_ID_EXCEPTION` is thrown if data model id has a wrong syntax.
+
+A `NETWORK_EXCEPTION` is thrown if server connection is not available.
+
+A `SESSION_NOT_STARTED_EXCEPTION` is thrown if no session is already started.
+
+If the operation is refused by the server an exception will be notified as a `SwellRT.events.FATAL_EXCEPTION`. In this case, clients must discard the collaborative data model.
+
+
+
+
+
+### SwellRT.createModel
+
+**Syntax**: SwellRT.createModel(`onReady`)
+
+Create a new collaborative data model.
+
+| Parameter   | Description |
+| :---------- | :---------- |
+| `onReady` | `function(dataModel:Object)` callback function receiving the collaborative data model object |
+
+
+A `NETWORK_EXCEPTION` is thrown if server connection is not available.
+
+A `SESSION_NOT_STARTED_EXCEPTION` is thrown if no session is already started.
+
+If the operation is refused by the server an exception will be notified as a `SwellRT.events.FATAL_EXCEPTION`. In this case, clients must discard the collaborative data model.
+
+
+
+
+### SwellRT.closeModel
+
+**Syntax**: SwellRT.closeModel(`dataModelId`)
+
+Close a collaborative data model. Any further operation in the collaborative data model won't be notified to the server. Consider to dispose all references to the collaborative data model.
+
+| Parameter   | Description |
+| :---------- | :---------- |
+| `dataModelId` | Id of a collaborative data model. |
+
+An `INVALID_ID_EXCEPTION` is thrown if data model id has a wrong syntax, doesn't exist or it is not opened.
+
+A `SESSION_NOT_STARTED_EXCEPTION` is thrown if no session is already started.
+
+
+
+
+
+

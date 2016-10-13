@@ -1,77 +1,88 @@
 
 ## Creating and opening collaborative objects
 
-Collaborative objects are created with an unique Id. Pass to the `createModel()` method a callback method to get the object.
+Collaborative objects are created and opened using the same `open()` method:
 
 ```
-    // Store the objId to retrive the data in future sessions
-    var objId =
-        SwellRT.createModel(
+  SwellRT.open(
+    {
+      // Leave this object empty to create a new object
+      id : "local.net/s+cpY3mjyA6BA"
+    },
 
-           function(model) {
+    function(co) {
 
-                // keep the reference in a global var
-                obj = model;
+      // Error
+      if (co == null) {
+        console.log("Error, object is null");
+      } else if (co.error)  {
+        console.log("Error, "+co.error);
+      }
 
-                // Add a participant to participate in the data model
-                obj.addParticipant("myfriend@local.net");
-
-                // Get the root map of the collaborative model
-                var root = obj.root;
-
-                // ...
-            });
-
-```
-
-The return value of `createModel()` is the object Id. It will be required later to close the object properly.
-
-You must keep a local reference to the object passed in the *success* callback method.
-
-
-**In this documentation we store the collaborative object's reference in the global var "obj".**
-
-
-To open an existing object you must provide its Id:
-
-```
-        // Put object Id as first parameter
-
-        SwellRT.openModel("local.net/dummy+Xxn3-XupCUA",
-
-           function(model) {
-
-                // keep the reference in a global var
-                obj = model;
-
-                // ...
-
-            });
-```
-
-Close the collaborative object using its Id:
-
-```
-    SwellRT.closeModel("local.net/dummy+Xxn3-XupCUA");
-```
-
-
-## Collaborative objects and Users
-
-An object creator can add new users (aka participants). Any participant can add additional ones and so on.
-```
-obj.addParticipant("myfriend@local.net");
-obj.removeParticipant("myfriend@local.net");
+      // Success
+      console.log("Object "+co.id()+" is ready!")
+     
+     });
 
 ```
 
-Listeners can be added to be notified when a new participant is added or an existing one is removed.
+If no `id` parameter is provided in the first argument, a new object will be created with an new auto genarated id.
+The current `id` of an object can be retrieved using the method `co.id()`.
+
+
+*Across this documentation we will use the reference `co` as an instance of a collaborative object* 
+
+
+Close the collaborative object using its id. This method is synchronous.
 
 ```
-obj.registerEventHandler(SwellRT.events.PARTICIPANT_ADDED, function(address) { ... });
-obj.registerEventHandler(SwellRT.events.PARTICIPANT_REMOVED, function(address) { ... });
+  SwellRT.close(
+    {
+      id : "local.net/s+cpY3mjyA6BA"
+    });
+
 ```
 
+
+## Collaborative objects and users
+
+SwellRT users are identified by an email-like id, for example `john@local.net`. The domain part is configured in the SwellRT's server installation. 
+*In this documentation we will use `local.net` as domain*
+
+Collaborative objects can be shared with users (participants). Of course, after an object is created its first participant is the creator. In general,  participants can add or remove others through following methods:
+
+```
+co.addParticipant("john@local.net");
+co.removeParticipant("john@local.net");
+
+```
+
+*Ok, got it, this way of sharing and participation model is very simple. We are working to provide a more powerful permissions system in the short-term.*
+
+
+Listeners can be set in the object to be notified when a participant is added or removed.
+
+```
+co.registerEventHandler(SwellRT.events.PARTICIPANT_ADDED, 
+
+    function(userId) { 
+            
+    });
+
+co.registerEventHandler(SwellRT.events.PARTICIPANT_REMOVED, 
+
+     function(userId) { 
+ 
+    });
+```
+
+## Public objects
+
+Public objects can be read and edited by any kind of participant (anonymous or not). In order to turn an object "public" add the wildcard user `@<domain>` as participant.
+
+```
+co.addParticipant("@local.net");
+```
 
 ## The root map
 
@@ -79,7 +90,7 @@ Any collaborative object provides a root map where different collaborative field
 
 For example, to add a new string field to the root map
 ```
-var stringField = obj.root.put("key1","hello world");
+var stringField = co.root.put("key1","hello world");
 ```
 
 The 'put()' method returns an collaborative field reference of String type.
@@ -90,30 +101,28 @@ alert(stringField.getValue());
 
 To get the keys on the map as an array:
 ```
-alert(obj.root.keySet());
+alert(co.root.keySet());
 ```
 
 ## Collaborative fields
 
 Collaborative fields are created from the collaborative object:
 ```
-var list = obj.createList();
-var map = obj.createMap();
-var str = obj.createString("default value");
-var txt = obj.createText("initial content");
+var list = co.createList();
+var map = co.createMap();
+var str = co.createString("default value");
+var txt = co.createText("initial content");
 ```
 
 They are not actually usable until they are attached to the object, for example, being added to the root map, or added to an already attached field:
 ```
-map = obj.root.put("keymap", map); // map is attached to the root
+map = co.root.put("keymap", map); // map is attached to the root
 list = map.put("keylist",list); // list is attached to the sub map: root->map->list
 str = list.add(str); // root->map->list[0]->str
 ```
 
-If you try to attach a field to a non already attached field an exception is thrown:
-```
-java.lang.IllegalArgumentException: ListType.add(): not attached to model
-```
+If you try to attach a field to a non already attached field an exception will be thrown.
+
 
 ## Collaborative field types
 
@@ -158,7 +167,7 @@ var inputFile = document.getElementById("inputFileElementId").files[0];
 
 
 // Upload the file and get the SwellRT's file field
-obj.createFile(inputFile, function(response) {
+co.createFile(inputFile, function(response) {
 
     if (response.error) {
         // The file couldn't be uploaded
@@ -181,7 +190,7 @@ overwrite that existing value with a new file field:
 
 
 ```
-var file = object.root.get("key-file");
+var file = co.root.get("key-file");
 
 obj.createFile(inputFile, function(response) {
 
@@ -251,5 +260,5 @@ Handler functions receive operation's changes as parameter:
 Use the method *type()* to check object's type.
 
 ```
-obj.root.type() == SwellRT.type.MAP;
+co.root.type() == SwellRT.type.MAP;
 ```
