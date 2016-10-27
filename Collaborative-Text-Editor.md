@@ -103,6 +103,26 @@ To edit a different text invoke again the `edit(TextType: text)` method:
 editor.edit(anotherTextField);
 ```
 
+### Live carets and participants activity
+
+When multiple participants are editing the document, the editor will show the caret for each participant
+in different colors. Apps can be notified on participants activity in the document and which caret's color is assigned to them,
+using the following callback object; 
+
+```
+editor.edit(text, {
+
+        onActive: function(address, color) {
+            console.log("The participant "+address+" is editing now with the caret color "+color);
+        },
+
+        onExpire: function(address) {
+            console.log("The participant "+address+" is not editing");
+        }
+
+});
+```
+
 
 ## Annotations
 
