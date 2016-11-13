@@ -1,1 +1,1 @@
-Texts and images of the SwellRT Wiki are released as open content, under the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+Texts and images of the [SwellRT](http://swellrt.org) [Wiki](https://github.com/P2Pvalue/swellrt/wiki) are released as open content, under the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
