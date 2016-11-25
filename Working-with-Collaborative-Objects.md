@@ -176,7 +176,7 @@ co.createFile(inputFile, function(response) {
         file = response;
 
         // Now the file can be attached to the object
-        obj.root.put("key-file", file);
+        co.root.put("key-file", file);
 
         // Get the URL to download the file
         file.getUrl();
