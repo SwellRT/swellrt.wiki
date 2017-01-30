@@ -1,4 +1,4 @@
-
+*Please replace all instances of Etherpad_-Lite with Etherpad
 
 * [What is SwellRT?](#what-is-swellrt)
 * [What is JetPad?](#what-is-jetpad)
@@ -84,26 +84,26 @@ Whereas characters are the main data within text documents, in real life, docume
 
 The Wave OT design, by supporting XML and annotations, allows the implementation of all the examples of text metadata enumerated above; as well as any other sort of text metadata without the need of additional programming
 
-While on the contrary, Etherpad-Lite’s Easysync have to handle metadata outside the OT system, forcing it to develop specific and complex solutions to manage each metadata scenario. As an example, for text styles, Etherpad-Lite uses  “attributes” of text mutations (a.k.a. changesets). An observation of this frailness is presented in an Etherpad-Lite community discussion:
+While on the contrary, Etherpad-Lite’s Easysync have to handle metadata outside the OT system, forcing it to develop specific and complex solutions to manage each metadata scenario. As an example, for text styles, Etherpad-Lite uses  “attributes” of text mutations (a.k.a. changesets). An observation of this frailness is presented in an Etherpad-Lite community discussion: THIS IS WRONG, please revise(jm)
 
 > “A pretty significant decision is the OT approach. Specifically, whether attributes should be handled by the OT implementation. It may seem logical, since they're part of the content that you want to collaborate on, but technically we're inventing our own markup system here. Eventually, that means reinventing the wheel for things like export/import and editing functionality. The result is that simple tasks like adding a [bold] button are extremely time-consuming and require in-depth knowledge of the editor, the OT implementation and import/export.”
 
 In conclusion, SwellRT document’s text and metadata handling, being part of the OT system, allows the following outcomes:
 
-* New collaborative features based on text metadata are directly supported, such as *suggestions, comments and embedded images*.
+* New collaborative features based on text metadata are directly supported, such as *suggestions, comments and embedded images*. <-- These exist in Etherpad.
 * Text and metadata are part of the same coherent data format (XML+Annotations), stored in the same data structure, so bulk operations such as export/import from/to others formats are very easy to implement.
 * Since *participant list and access control* list of a document is also metadata, access control is coherently tied into the document itself.
 
-Examples of Etherpad-Lite limitations regarding their OT system can be found in the community discussion group.
+Examples of Etherpad-Lite limitations regarding their OT system can be found in the community discussion group. <- They are outdated conversations and have mostly been resolved. (jm)
 
 
 ## A comment on Ehterpad-lite architecture
 
 A quick overview of Etherpad-Lite’s source code shows how both user interface and business logic are highly tied. Evident issues arise from this architecture:
 
-* To extend the editor requires knowledge in both client and server parts. Even if they share the programming language (Etherpad-Lite is written in JavaScript / Node.js) development requires knowledge of both, even for plug-ins.
+* To extend the editor requires knowledge in both client and server parts. Even if they share the programming language (Etherpad-Lite is written in JavaScript / Node.js) development requires knowledge of both, even for plug-ins. THIS IS WRONG, please revise(jm)
 
-* For relevant user interface adaptations, it is required to fork the whole project and plugins, discouraging improvements and customization: a simple security update for the server part would require a merge into the forked version. That is the reason why Etherpad-Lite instances normally all look the same, and a lot of plugins are developed to add or remove features in the UI.
+* For relevant user interface adaptations, it is required to fork the whole project and plugins, discouraging improvements and customization: a simple security update for the server part would require a merge into the forked version. That is the reason why Etherpad-Lite instances normally all look the same, and a lot of plugins are developed to add or remove features in the UI. THIS IS WRONG, please revise(jm)
 
 * Further consequences are the lack of freedom to use different frontend technologies, poor integration with existing Web apps -only through iframes- and costly maintenance of the frontend code.
 
@@ -137,7 +137,7 @@ Support for teams (groups) is also about to be implemented.
 
 ## Scalability
 
-Etherpad-Lite’s monolithic and coupled architecture also brings horizontal scalability pitfalls. The underlying database technology is not scalable.
+Etherpad-Lite’s monolithic and coupled architecture also brings horizontal scalability pitfalls. The underlying database technology is not scalable.  THIS IS WRONG, please revise(jm)
 
 On the other hand, SwellRT is kind of a micro-service, using MongoDB as database engine, and internally built with a bus architecture.
 
