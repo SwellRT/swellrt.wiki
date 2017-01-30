@@ -6,3 +6,4 @@
 - [[Collaborative Text Editor]]
 - [[API Reference]]
 - [[Advanced Topics]]
+- [[Comparing SwellRT with Etherpad]]
