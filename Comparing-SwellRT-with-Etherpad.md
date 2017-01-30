@@ -6,7 +6,7 @@
 * [Operational Transformations: a short introducction](#operational-transformations-a-short-introduction)
 * [EasySync and Wave OT](#easysync-and-wave-ot)
 * [Handling document text and metadata](#handling-document-text-and-metadata)
-* [A comment on Ehterpad architecture](#a-comment-on-etherpad-architecture)
+* [A comment on Etherpad architecture](#a-comment-on-etherpad-architecture)
 * [JetPad-SwellRT: a decoupled architecture](#jetpad-swellrt-a-decoupled-architecture)
 * [Access Control to documents](#access-control-to-documents)
 * [Scalability](#scalability)
@@ -89,9 +89,9 @@ The Wave OT design, by supporting XML and annotations, allows the implementation
 
 
 
-## A comment on Ehterpad architecture
+## A comment on Etherpad architecture
 
-Etherpad brings user inteface and business logic in the code base. This restrict their integration possiblities in other web apps -only through iframes- and prevents the use of it with different frontend technologies and frameworks.
+Etherpad brings user inteface and business logic in the code base. This restricts integration possibilities with other web apps -only through iframes- and prevents the use of it with different frontend technologies and frameworks.
 
 
 ## JetPad-SwellRT: a decoupled architecture
