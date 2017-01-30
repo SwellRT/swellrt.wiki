@@ -1,13 +1,12 @@
-*Please replace all instances of Etherpad_-Lite with Etherpad
 
 * [What is SwellRT?](#what-is-swellrt)
 * [What is JetPad?](#what-is-jetpad)
 * [Where can I see SwellRT in action?](#where-can-i-see-swellrt-in-action)
-* [Why to compare Etherpad(-lite) with SwellRT?](#why-to-compare-etherpad-lite-with-swellrt)
+* [Why to compare Etherpad with SwellRT?](#why-to-compare-etherpad-with-swellrt)
 * [Operational Transformations: a short introducction](#operational-transformations-a-short-introduction)
 * [EasySync and Wave OT](#easysync-and-wave-ot)
 * [Handling document text and metadata](#handling-document-text-and-metadata)
-* [A comment on Ehterpad-lite architecture](#a-comment-on-etherpad-lite-architecture)
+* [A comment on Ehterpad architecture](#a-comment-on-etherpad-architecture)
 * [JetPad-SwellRT: a decoupled architecture](#jetpad-swellrt-a-decoupled-architecture)
 * [Access Control to documents](#access-control-to-documents)
 * [Scalability](#scalability)
@@ -33,7 +32,7 @@ Apache Wave is a software for real-time online collaborative text editing. Googl
 
 On top of SwellRT, we are also developing [JetPad](https://github.com/P2Pvalue/jetpad) a frontend for a full-fledged collaborative text editor.
 
-JetPad/SwellRT's aim is to provide a modern alternative to Etherpad-lite, skiping its current technical limitations as we explain down below.
+JetPad/SwellRT's aim is to provide a modern alternative to Etherpad, skiping its current technical limitations as we explain down below.
 
 ## Where can I see SwellRT in action?
 
@@ -43,11 +42,11 @@ Check out the source code of the web page. Simple, aha? That's it!
 That example uses the new beta implementation under development. For more info check out the [README](https://github.com/P2Pvalue/swellrt) or [beta README](https://github.com/P2Pvalue/swellrt/blob/master/README_BETA.md)
 
 
-## Why to compare Etherpad(-lite) with SwellRT?
+## Why to compare Etherpad with SwellRT?
 
 Both systems are based on Operational Transformations (OT) a technology enabling collaborative text editing. Uses of this technology are rather complex in terms of design and implementation, consequently there are only a scarce number of applications that employ it.
 
-Here we would like to explain the main differences between those OT systems in order to show how SwellRT can overcome current Etherpad-lite issues easily.  
+Here we would like to explain the main differences between those OT systems in order to show how SwellRT can overcome current Etherpad issues easily.  
 
 ## Operational Transformations: a short introducction
 
@@ -67,7 +66,7 @@ For a deeper info you read the [Wikipedia page](https://en.wikipedia.org/wiki/Op
 
 ## EasySync and Wave OT
 
-*EasySync* is the name of Etherpad and Etherpad-lite's Operational Transformation system. *Wave OT* refers to the -originally developed by Google- OT system that is at the core of SwellRT.
+*EasySync* is the name of Etherpad and Etherpad's Operational Transformation system. *Wave OT* refers to the -originally developed by Google- OT system that is at the core of SwellRT.
 
 The Easysync OT model only works with plain text characters. Hence only concurrency conflicts on text can be properly handled.
 
@@ -82,37 +81,24 @@ And finally, the Wave OT model also includes as symbols some data entities group
 
 Whereas characters are the main data within text documents, in real life, document’s metadata are part of the real-time collaborative experience. Examples of metadata are text styles (bold, italic, font type, etc), comments, bookmarks, headers and sections, embedded contents (videos, pictures, etc), and also participants and access control lists.
 
-The Wave OT design, by supporting XML and annotations, allows the implementation of all the examples of text metadata enumerated above; as well as any other sort of text metadata without the need of additional programming
+The Wave OT design, by supporting XML and annotations, allows the implementation of all the examples of text metadata enumerated above; as well as any other sort of text metadata without the need of additional programming. In summary:
 
-While on the contrary, Etherpad-Lite’s Easysync have to handle metadata outside the OT system, forcing it to develop specific and complex solutions to manage each metadata scenario. As an example, for text styles, Etherpad-Lite uses  “attributes” of text mutations (a.k.a. changesets). An observation of this frailness is presented in an Etherpad-Lite community discussion: THIS IS WRONG, please revise(jm)
-
-> “A pretty significant decision is the OT approach. Specifically, whether attributes should be handled by the OT implementation. It may seem logical, since they're part of the content that you want to collaborate on, but technically we're inventing our own markup system here. Eventually, that means reinventing the wheel for things like export/import and editing functionality. The result is that simple tasks like adding a [bold] button are extremely time-consuming and require in-depth knowledge of the editor, the OT implementation and import/export.”
-
-In conclusion, SwellRT document’s text and metadata handling, being part of the OT system, allows the following outcomes:
-
-* New collaborative features based on text metadata are directly supported, such as *suggestions, comments and embedded images*. <-- These exist in Etherpad.
+* Collaborative features based on text metadata are directly supported in the OT system, such as *suggestions, comments and embedded images*.
 * Text and metadata are part of the same coherent data format (XML+Annotations), stored in the same data structure, so bulk operations such as export/import from/to others formats are very easy to implement.
 * Since *participant list and access control* list of a document is also metadata, access control is coherently tied into the document itself.
 
-Examples of Etherpad-Lite limitations regarding their OT system can be found in the community discussion group. <- They are outdated conversations and have mostly been resolved. (jm)
 
 
-## A comment on Ehterpad-lite architecture
+## A comment on Ehterpad architecture
 
-A quick overview of Etherpad-Lite’s source code shows how both user interface and business logic are highly tied. Evident issues arise from this architecture:
+Etherpad brings user inteface and business logic in the code base. This restrict their integration possiblities in other web apps -only through iframes- and prevents the use of it with different frontend technologies and frameworks.
 
-* To extend the editor requires knowledge in both client and server parts. Even if they share the programming language (Etherpad-Lite is written in JavaScript / Node.js) development requires knowledge of both, even for plug-ins. THIS IS WRONG, please revise(jm)
-
-* For relevant user interface adaptations, it is required to fork the whole project and plugins, discouraging improvements and customization: a simple security update for the server part would require a merge into the forked version. That is the reason why Etherpad-Lite instances normally all look the same, and a lot of plugins are developed to add or remove features in the UI. THIS IS WRONG, please revise(jm)
-
-* Further consequences are the lack of freedom to use different frontend technologies, poor integration with existing Web apps -only through iframes- and costly maintenance of the frontend code.
 
 ## JetPad-SwellRT: a decoupled architecture
 
 SwellRT provides a set of backend services consumed through a Web API: data storage, user management, search service, concurrency control. SwellRT also provides a reusable and extensible Text Editor web component that can be used in any web app.
 
 Jetpad is a totally separated web app developed in Angular2/Bootstrap that uses the SwellRT JavaScript API and its Text Editor web component to provide a fully-fledged collaborative editor. Benefits of this approach are:
-
 
 * Considerable easiness to customize JetPad user interface without knowing internals of SwellRT.
 
@@ -126,7 +112,7 @@ Jetpad is a totally separated web app developed in Angular2/Bootstrap that uses 
 
 ## Access Control to documents
 
-Authorization is a well-known issue in the current implementation of Etherpad-Lite. Access control to pads are handled in groups preventing a single user to have read and write permission for a single document.
+Authorization is a well-known issue in the current implementation of Etherpad. Access control to pads are handled in groups preventing a single user to have read and write permission for a single document.
 
 SwellRT access control is much more rich: each document has a list of participants together with their rights (read and write). Besides, it may allow anonymous access. As the participant list is part of the document metadata, document security is tracked in the document’s version history as well.
 
@@ -134,12 +120,9 @@ Another advanced feature of SwellRT is the private area for user data in each do
 
 Support for teams (groups) is also about to be implemented.
 
-
 ## Scalability
 
-Etherpad-Lite’s monolithic and coupled architecture also brings horizontal scalability pitfalls. The underlying database technology is not scalable.  THIS IS WRONG, please revise(jm)
-
-On the other hand, SwellRT is kind of a micro-service, using MongoDB as database engine, and internally built with a bus architecture.
+SwellRT is kind of a micro-service, using MongoDB as database engine, and internally built with a bus architecture.
 
 ## Federation of servers
 
