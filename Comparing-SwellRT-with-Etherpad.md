@@ -13,7 +13,7 @@
 * [Federation of servers](#federation-of-servers)
 * [Text Editor as separated Component](#text-editor-as-separated-component)
 
-
+Note: thanks to JohnMcLear (Etherpad) for pointing out our mistakes in this analysis.
 
 ## What is SwellRT?
 
@@ -21,7 +21,7 @@ SwellRT is an open source fork of the [Apache Wave project](https://github.com/a
 
 SwellRT is (in "plain words") a *backend as as service*. It provides a simple API to Web apps to transparently manage:
 
-* Data storage with real-time sync.
+* Data storage with real-time sync and search index.
 * User management and authorization.
 * Event-based integration.
 
@@ -44,9 +44,9 @@ That example uses the new beta implementation under development. For more info c
 
 ## Why to compare Etherpad with SwellRT?
 
-Both systems are based on Operational Transformations (OT) a technology enabling collaborative text editing. Uses of this technology are rather complex in terms of design and implementation, consequently there are only a scarce number of applications that employ it.
+Etherpad is the most successful Open Source project introducing real-time text editing. It has a lot features and a plugin-based design for extension and customization.
 
-Here we would like to explain the main differences between those OT systems in order to show how SwellRT can overcome current Etherpad issues easily.  
+Both systems are based on Operational Transformations (OT) a technology enabling collaborative text editing. Uses of this technology are rather complex in terms of design and implementation, consequently there are only a scarce number of applications that employ it. Here we would like to explain the differences between those OT systems that enables some advantages for SwellRT.
 
 ## Operational Transformations: a short introducction
 
@@ -68,9 +68,7 @@ For a deeper info you read the [Wikipedia page](https://en.wikipedia.org/wiki/Op
 
 *EasySync* is the name of Etherpad and Etherpad's Operational Transformation system. *Wave OT* refers to the -originally developed by Google- OT system that is at the core of SwellRT.
 
-The Easysync OT model only works with plain text characters. Hence only concurrency conflicts on text can be properly handled.
-
-On the other hand, Wave OT model works with an XML-like documents, so conflict resolution is managed not only when a text character is inserted or deleted, but also when, for example, a tag or tag attributes are edited (allowing for instance rich text edition).
+The Easysync OT model only works with plain text characters and attributes. On the other hand, Wave OT model works with an XML-like documents, so conflict resolution is managed not only when a text character is inserted or deleted, but also when, for example, a tag or tag attributes are edited (allowing for instance rich text edition).
 
 In addition to this XML flavour, Wave OT model also supports text annotations. A text annotation is a tuple of start and end positions, a key and a value.
 
@@ -81,22 +79,21 @@ And finally, the Wave OT model also includes as symbols some data entities group
 
 Whereas characters are the main data within text documents, in real life, document’s metadata are part of the real-time collaborative experience. Examples of metadata are text styles (bold, italic, font type, etc), comments, bookmarks, headers and sections, embedded contents (videos, pictures, etc), and also participants and access control lists.
 
-The Wave OT design, by supporting XML and annotations, allows the implementation of all the examples of text metadata enumerated above; as well as any other sort of text metadata without the need of additional programming. In summary:
+The Wave OT design, by supporting XML and annotations, allows the implementation of all the examples of text metadata in a straightforward manner. In summary:
 
-* Collaborative features based on text metadata are directly supported in the OT system, such as *suggestions, comments and embedded images*.
-* Text and metadata are part of the same coherent data format (XML+Annotations), stored in the same data structure, so bulk operations such as export/import from/to others formats are very easy to implement.
-* Since *participant list and access control* list of a document is also metadata, access control is coherently tied into the document itself.
-
+* Developers can easily define new metadata types (e.g.  *suggestions, comments and embedded images*) just calling the web API (i.e `doc.setAnnotationOnSelection("suggestion", "This is wrong!")`).
+* Text and metadata are part of the same final data representation (XML+Annotations), which allows easy implementation of bulk operations such as export/import from/to others formats.
+* Since the *participants and access control list* is also document metadata, authorization data is coherently tied into the document itself.
 
 
 ## A comment on Etherpad architecture
 
-Etherpad brings user inteface and business logic in the code base. This restricts integration possibilities with other web apps -only through iframes- and prevents the use of it with different frontend technologies and frameworks.
+Etherpad brings user inteface and business logic in the same code base. This restricts integration possibilities with other web apps -mainly through iframes- and different frontend technologies or frameworks.
 
 
 ## JetPad-SwellRT: a decoupled architecture
 
-SwellRT provides a set of backend services consumed through a Web API: data storage, user management, search service, concurrency control. SwellRT also provides a reusable and extensible Text Editor web component that can be used in any web app.
+SwellRT provides a set of backend services consumed through a Web API (data storage, user management, search service...) SwellRT also provides a reusable and extensible Text Editor web component that can be used in any web app.
 
 Jetpad is a totally separated web app developed in Angular2/Bootstrap that uses the SwellRT JavaScript API and its Text Editor web component to provide a fully-fledged collaborative editor. Benefits of this approach are:
 
@@ -122,7 +119,7 @@ Support for teams (groups) is also about to be implemented.
 
 ## Scalability
 
-SwellRT is kind of a micro-service, using MongoDB as database engine, and internally built with a bus architecture.
+SwellRT is kind of a micro-service, using MongoDB directly as database engine allowing horizontal scaling. Internally it is built with a bus-based architecture.
 
 ## Federation of servers
 
@@ -135,3 +132,17 @@ To design a text editor for the Web is a complex task. A good [article](https://
 The SwellRT (based on Wave's one) text editor component is a powerful well designed software piece that works seamlessly with Wave OT documents. It supports dynamic extensions to render and interact with any type of document’s metadata through widgets, annotation controllers, and event hooks.
 
 The editor is a decoupled component, and therefore its updates and fixes can be deployed independently to any web app without side impacts.  
+
+```
+<div id="editor"></div>
+
+<script>
+
+  var editor = swellrt.Editor.createWithId("editor");
+  var text = swellrt.Text.create("Hello World");
+
+  editor.set(text);
+  editor.edit();
+
+</script>
+```
