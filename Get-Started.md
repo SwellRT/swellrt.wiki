@@ -1,6 +1,3 @@
-
-## Get Started
-
 For installation instructions please read  [README.md](https://github.com/P2Pvalue/swellrt/blob/master/README.md)
 
 At this moment, SwellRT only provides a JavaScript client for Web projects.

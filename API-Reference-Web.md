@@ -1,4 +1,3 @@
-## API Reference (Web)
 
 _Note: SwellRT is migrating to beta version. All previous alpha API methods will be migrated eventually._
 
