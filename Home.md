@@ -1,42 +1,26 @@
-## SwellRT
+SwellRT is an open source **backend-as-a-service**. It provides helpful features to develop Web applications: 
 
-SwellRT is an open source **backend-as-a-service**. It allows to develop Web apps quickly by providing a set of common backend features:
-
-* Real-time storage
+* Real-time storage (NoSQL)
 * User management
-* Auth
+* Authentication
 * Event based integration
 
-**Federation**
+SwellRT main goal is to ease development of collaborative applications,
+with real-time interactions, for example...
 
-SwellRT supports federation of servers based on matrix.org open protocol.
-
-**Clients**
-
-Currently, only a Javascript client for Web applications is provided. But native versions for Android and iOS could be also provided.
-
-**Storage**
-
-With SwellRT multiple users can manipulate the same data object in real-time with transparent conflict resolution. Changes are distributed in real-time to every user connected at the same time to that object.
-
-Concurrency control and storage are based on Apache Wave Operational Transformation system. It ensures eventual consistency of shared data.
+* Collaborative text editors
+* Instant messaging apps
+* Reactive user interface
 
 
-## Demo
+## Install instructions
 
-A full featured example of a SwellRT app is [JetPad](https://jetpad.net).
+[See README file](https://github.com/P2Pvalue/swellrt#running-a-swellrt-server)
 
-Source code is available at [GitHub](https://github.com/P2Pvalue/swellrt-pad)
+## Documentation and examples
 
+Latest API documentation can be found [here](https://github.com/P2Pvalue/swellrt/blob/master/wave/doc/swellrt/Reference.md)
 
-## Installation
+Basic examples can be found [here](https://github.com/P2Pvalue/swellrt/tree/master/wave/webapp). Try them running a SwellRT server
+and visiting *http://localhost:9898*
 
-To get updated installation steps, please checkout project's [README](https://github.com/P2Pvalue/swellrt/blob/master/README.md)
-
-### Contact and Support
-
-Visit our [Gitter Channel](https://gitter.im/P2Pvalue/swellrt) or email to swellrt@gmail.com
-
-## Documentation
-
-Get started
