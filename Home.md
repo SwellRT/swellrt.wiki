@@ -15,12 +15,12 @@ with real-time interactions, for example...
 
 ## Install instructions
 
-[See README file](https://github.com/P2Pvalue/swellrt#running-a-swellrt-server)
+[See README file](https://github.com/SwellRT/swellrt#running-a-swellrt-server)
 
 ## Documentation and examples
 
-Latest API documentation can be found [here](https://github.com/P2Pvalue/swellrt/blob/master/wave/doc/swellrt/Reference.md)
+Latest API documentation can be found [here](https://github.com/SwellRT/swellrt/blob/master/wave/doc/swellrt/Reference.md)
 
-Basic examples can be found [here](https://github.com/P2Pvalue/swellrt/tree/master/wave/webapp). Try them running a SwellRT server
+Basic examples can be found [here](https://github.com/SwellRT/swellrt/tree/master/wave/webapp). Try them running a SwellRT server
 and visiting *http://localhost:9898*
 
